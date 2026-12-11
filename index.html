@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kingshot Server #2107 | Official NAP6 Portal</title>
+
+  <!-- Open Graph / Link Preview Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kra-2107.github.io/kingshot2107/" />
+  <meta property="og:title" content="Kingshot Server #2107 | NAP6 Unified Kingdom (5W-0L Prep / 4W-1L Battle)" />
+  <meta property="og:description" content="Zero civil war, drama-free international kingdom governed fairly by NAP6. Check server rules, UTC event schedules, and Alliance Leader coordinates." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kingshot Server #2107 | NAP6 Unified Kingdom (5W-0L Prep / 4W-1L Battle)" />
+  <meta name="twitter:description" content="Zero civil war, drama-free international kingdom governed fairly by NAP6. Check server rules, UTC event schedules, and Alliance Leader coordinates." />
+
   <style>
     :root {
       --bg: #0b0f17;
@@ -38,7 +48,6 @@
       padding: 0 18px;
     }
 
-    /* Sticky Header & Main Navigation */
     header {
       position: sticky;
       top: 0;
@@ -97,7 +106,6 @@
       color: #0b0f17;
     }
 
-    /* Main Page Tabs */
     .main-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -139,7 +147,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero */
     .hero {
       padding: 44px 0 36px;
       text-align: center;
@@ -223,7 +230,6 @@
       color: var(--muted);
     }
 
-    /* Section Header */
     .section-header {
       text-align: center;
       margin: 36px 0 24px;
@@ -250,7 +256,6 @@
       font-size: 0.92rem;
     }
 
-    /* Common Rules Grid */
     .rules-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -280,7 +285,40 @@
       margin-bottom: 6px;
     }
 
-    /* Alliance Menu Selector */
+    /* Bottom CTA in Home View */
+    .bottom-cta-wrap {
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .bottom-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 520px;
+      background: var(--gold);
+      color: #0b0f17;
+      border: none;
+      padding: 15px 22px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(245, 185, 66, 0.22);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .bottom-cta-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .bottom-cta-btn:active {
+      transform: translateY(0);
+    }
+
     .alliance-menu-bar {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -326,7 +364,6 @@
       color: #1e293b;
     }
 
-    /* Selected Alliance Detail Card */
     .detail-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -514,7 +551,6 @@
       color: var(--gold);
     }
 
-    /* Footer */
     footer {
       margin-top: 48px;
       padding-top: 24px;
@@ -524,7 +560,6 @@
       font-size: 0.84rem;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -575,7 +610,6 @@
   </header>
 
   <main class="container">
-    <!-- VIEW 1: SERVER INTRO & COMMON RULES -->
     <div class="view-panel active" id="view-home">
       <div class="hero">
         <div class="pill" data-i18n="heroBadge">NAP6 UNIFIED KINGDOM • ZERO CIVIL WAR</div>
@@ -650,9 +684,15 @@
           </ul>
         </div>
       </div>
+
+      <!-- Bottom CTA Button -->
+      <div class="bottom-cta-wrap">
+        <button class="bottom-cta-btn" onclick="switchView('alliances')" data-i18n="bottomCtaBtn">
+          View NAP6 Alliance Menu & Leader Coordinates →
+        </button>
+      </div>
     </div>
 
-    <!-- VIEW 2: NAP6 ALLIANCE MENU -->
     <div class="view-panel" id="view-alliances">
       <div class="section-header">
         <div class="section-kicker" data-i18n="menuKicker">SELECT AN ALLIANCE</div>
@@ -662,13 +702,9 @@
         </p>
       </div>
 
-      <!-- 6 Alliance Selector Buttons -->
       <div class="alliance-menu-bar" id="alliance-menu-bar"></div>
-
-      <!-- Selected Alliance Detail Panel -->
       <div id="alliance-detail-container"></div>
 
-      <!-- Live UTC Clock Footer Bar -->
       <div class="utc-bar">
         <span data-i18n="utcNote">* Swordland & Tri-Alliance generally follow L1/L2 timings and may adjust by alliance vote.</span>
         <div>
@@ -859,6 +895,7 @@
         rule4Item1: "Individual players and small cohesive groups are warmly welcomed into existing NAP6 alliances.",
         rule4Item2: "Both Regular and Special Transfer Invites are coordinated transparently by kingdom leadership.",
         rule4Item3: "Select your preferred alliance in the NAP6 Alliance Menu to copy the Leader's coordinates and whisper in-game.",
+        bottomCtaBtn: "View NAP6 Alliance Menu & Leader Coordinates →",
         menuKicker: "SELECT AN ALLIANCE",
         menuTitle: "NAP6 Alliance Directory",
         menuSub: "Tap an alliance below to view its introduction, UTC event schedule, and Alliance Leader coordinates.",
@@ -902,6 +939,7 @@
         rule4Item1: "개별 유저 및 소규모 그룹 단위의 이민을 환영하며 기존 NAP6 연맹에 합류할 수 있습니다.",
         rule4Item2: "일반 초대권 및 특별 초대권은 왕국 수뇌부 조율을 통해 투명하게 배정됩니다.",
         rule4Item3: "상단 「NAP6 연맹 메뉴판」에서 희망 연맹을 선택해 연맹장 좌표를 복사하고 귓속말로 문의하세요.",
+        bottomCtaBtn: "NAP6 연맹 메뉴판 및 연맹장 좌표 보러가기 →",
         menuKicker: "연맹 선택",
         menuTitle: "NAP6 연맹 메뉴판",
         menuSub: "아래 연맹 버튼을 선택하면 해당 연맹의 상세 소개, UTC 이벤트 시간표, 연맹장 좌표를 확인할 수 있습니다.",
@@ -1025,13 +1063,49 @@
       renderSelectedAlliance();
     }
 
+    function fallbackCopyText(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.top = "0";
+      textArea.style.left = "0";
+      textArea.style.width = "2em";
+      textArea.style.height = "2em";
+      textArea.style.padding = "0";
+      textArea.style.border = "none";
+      textArea.style.outline = "none";
+      textArea.style.boxShadow = "none";
+      textArea.style.background = "transparent";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        console.error("Fallback copy failed", err);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function showCopyToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = i18n[currentLang].copiedToast + text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
     function copyCoord(text) {
-      navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById("toast");
-        toast.textContent = i18n[currentLang].copiedToast + text;
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 2200);
-      });
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showCopyToast(text);
+        }).catch(() => {
+          fallbackCopyText(text);
+          showCopyToast(text);
+        });
+      } else {
+        fallbackCopyText(text);
+        showCopyToast(text);
+      }
     }
 
     function updateUtcClock() {
