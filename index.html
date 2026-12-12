@@ -230,6 +230,45 @@
       color: var(--muted);
     }
 
+    /* Transfer Info Strip (2-column without Discord button) */
+    .transfer-box {
+      max-width: 660px;
+      margin: 18px auto 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: center;
+      text-align: left;
+    }
+
+    @media (max-width: 540px) {
+      .transfer-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .tf-item-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .tf-item-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tf-item-val.open {
+      color: var(--green);
+    }
+
     .section-header {
       text-align: center;
       margin: 36px 0 24px;
@@ -285,7 +324,6 @@
       margin-bottom: 6px;
     }
 
-    /* Bottom CTA in Home View */
     .bottom-cta-wrap {
       margin-top: 28px;
       text-align: center;
@@ -313,10 +351,6 @@
     .bottom-cta-btn:hover {
       filter: brightness(1.07);
       transform: translateY(-1px);
-    }
-
-    .bottom-cta-btn:active {
-      transform: translateY(0);
     }
 
     .alliance-menu-bar {
@@ -416,6 +450,22 @@
       line-height: 1.65;
     }
 
+    .recruit-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+    }
+
+    .recruit-strip span strong {
+      color: var(--gold);
+    }
+
     .tag-row {
       display: flex;
       flex-wrap: wrap;
@@ -464,12 +514,14 @@
 
     .sched-list {
       list-style: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .sched-list li {
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
       padding: 7px 0;
       border-bottom: 1px solid rgba(38, 50, 72, 0.7);
     }
@@ -486,6 +538,13 @@
       font-weight: 800;
       color: var(--text);
       text-align: right;
+    }
+
+    .local-time-hint {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--blue);
     }
 
     .leader-box {
@@ -637,6 +696,18 @@
             <div class="stat-desc" data-i18n="statBattleDesc">Disciplined rally timing, shared garrison defense, and unified castle control.</div>
           </div>
         </div>
+
+        <!-- Transfer Status Box (Discord removed) -->
+        <div class="transfer-box">
+          <div>
+            <div class="tf-item-label" data-i18n="tfStatusLabel">Transfer Status</div>
+            <div class="tf-item-val open" data-i18n="tfStatusVal">● Open (Regular & Special)</div>
+          </div>
+          <div>
+            <div class="tf-item-label" data-i18n="tfCapLabel">Power Cap / Invites</div>
+            <div class="tf-item-val" data-i18n="tfCapVal">Contact R5 for Current Cap</div>
+          </div>
+        </div>
       </div>
 
       <div class="section-header">
@@ -681,11 +752,11 @@
             <li data-i18n="rule4Item1">Individual players and small cohesive groups are warmly welcomed into existing NAP6 alliances.</li>
             <li data-i18n="rule4Item2">Both Regular and Special Transfer Invites are coordinated transparently by kingdom leadership.</li>
             <li data-i18n="rule4Item3">Select your preferred alliance in the NAP6 Alliance Menu to copy the Leader's coordinates and whisper in-game.</li>
+            <li data-i18n="rule4Item4">We especially welcome dedicated players who consistently save speedups and resources for KvK victory.</li>
           </ul>
         </div>
       </div>
 
-      <!-- Bottom CTA Button -->
       <div class="bottom-cta-wrap">
         <button class="bottom-cta-btn" onclick="switchView('alliances')" data-i18n="bottomCtaBtn">
           View NAP6 Alliance Menu & Leader Coordinates →
@@ -733,6 +804,8 @@
         titleKo: "[SLY] Slytherin — NAP6 연맹",
         descEn: "A core NAP6 alliance leading kingdom stability, disciplined KvK defense operations, and a drama-free international community.",
         descKo: "왕국의 안정과 체계적인 KvK 방어 작전, 그리고 분쟁 없는 쾌적한 커뮤니티 문화를 이끄는 핵심 NAP6 연맹입니다.",
+        reqEn: "Active KvK & Event Participants",
+        reqKo: "KvK 및 이벤트 적극 참여자",
         tagsEn: ["Zero Civil War", "KvK Unity", "International"],
         tagsKo: ["내전 없음", "KvK 단합", "다국적"],
         leader: "GENGAR〆",
@@ -756,6 +829,8 @@
         titleKo: "[KRA] Korea — NAP6 연맹",
         descEn: "A core NAP6 alliance where Korean, English-speaking, and international players unite with structured event orders and tight rally coordination.",
         descKo: "한국·영어권 등 다국적 유저들이 어우러져 체계적인 이벤트 오더와 집결 호흡을 맞추는 핵심 NAP6 연맹입니다.",
+        reqEn: "All Playstyles / Team Players",
+        reqKo: "무·소과금 / 오더 준수 및 팀워크 중시",
         tagsEn: ["Global Harmony", "Structured Orders", "Teamwork"],
         tagsKo: ["다국적 화합", "체계적 오더", "팀워크"],
         leader: "Master ᴷᴿᴬ",
@@ -764,9 +839,12 @@
         y: "752",
         bt1: "12:00 UTC",
         bt2: "15:00 UTC (Monthly Vote)",
+        bt2Ko: "15:00 UTC (월간 투표)",
         bt3: "18:00 UTC (with GDR)",
+        bt3Ko: "18:00 UTC (GDR 합동)",
         vikings: "13:00 UTC",
         l1: "14:00 UTC (or 12:00)",
+        l1Ko: "14:00 UTC (또는 12:00)",
         l2: "19:00 UTC"
       },
       {
@@ -779,6 +857,8 @@
         titleKo: "[IND] KONOHA — NAP6 연맹",
         descEn: "A core NAP6 alliance known for steady growth, active event participation, and strong solidarity throughout every KvK season.",
         descKo: "꾸준한 성장과 활발한 이벤트 참여, 그리고 KvK 시즌마다 강력한 연대감을 보여주는 NAP6 핵심 연맹입니다.",
+        reqEn: "Active Daily Growth & KvK",
+        reqKo: "꾸준한 성장 및 KvK 협조 유저",
         tagsEn: ["Active Chat", "KvK Cooperation", "Growth Focus"],
         tagsKo: ["활발한 소통", "KvK 협력", "성장 지향"],
         leader: "Singhsta",
@@ -790,7 +870,9 @@
         bt3: "-",
         vikings: "15:00 UTC",
         l1: "14:00 UTC (Usually)",
-        l2: "14:00 UTC (Usually)"
+        l1Ko: "14:00 UTC (기본 시간)",
+        l2: "14:00 UTC (Usually)",
+        l2Ko: "14:00 UTC (기본 시간)"
       },
       {
         tag: "CAS",
@@ -802,6 +884,8 @@
         titleKo: "[CAS] CrownedMadness — NAP6 연맹",
         descEn: "A friendly, close-knit NAP6 alliance actively contributing to peaceful kingdom development and shared server goals.",
         descKo: "평화로운 왕국 발전과 서버 공동 목표 달성에 적극 동참하는 친화적이고 단단한 NAP6 연맹입니다.",
+        reqEn: "Friendly & Active Players",
+        reqKo: "친화적 분위기 / 활발한 접속자",
         tagsEn: ["Friendly Vibe", "Steady Growth", "NAP6 Council"],
         tagsKo: ["친화적 분위기", "안정적 육성", "NAP6 수뇌부"],
         leader: "Kay",
@@ -825,6 +909,8 @@
         titleKo: "[GDR] GoldenDragon — KRA 아카데미",
         descEn: "The official KRA academy alliance protected under the NAP6 peace treaty, offering a comfortable environment to grow and enjoy events together.",
         descKo: "NAP6 평화 협정의 보호를 받는 KRA 공식 아카데미 연맹으로, 편안한 분위기 속에서 성장과 이벤트를 함께 즐길 수 있습니다.",
+        reqEn: "All Power Levels / Casual & Growth",
+        reqKo: "투력 무관 / 편안한 육성 및 성장",
         tagsEn: ["KRA Academy", "NAP6 Protected", "Growth Support"],
         tagsKo: ["KRA 아카데미", "NAP6 보호", "성장 지원"],
         leader: "Icarus",
@@ -833,6 +919,7 @@
         y: "750",
         bt1: "11:15 UTC",
         bt2: "18:00 UTC (KRA BT3)",
+        bt2Ko: "18:00 UTC (KRA BT3 합동)",
         bt3: "-",
         vikings: "12:30 UTC",
         l1: "12:00 UTC",
@@ -848,6 +935,8 @@
         titleKo: "[III] MONST3R — SLY 아카데미",
         descEn: "The official SLY academy alliance protected under the NAP6 peace treaty, built on close teamwork and enjoyable daily gameplay.",
         descKo: "NAP6 평화 협정의 보호를 받는 SLY 공식 아카데미 연맹으로, 연맹원 간 긴밀한 협력과 즐거운 플레이를 지향합니다.",
+        reqEn: "All Power Levels / Co-op Focus",
+        reqKo: "투력 무관 / 연맹 협동 플레이",
         tagsEn: ["SLY Academy", "NAP6 Protected", "Co-op Play"],
         tagsKo: ["SLY 아카데미", "NAP6 보호", "협력 플레이"],
         leader: "FAF Uh8meBad",
@@ -876,6 +965,10 @@
         statBattleLabel: "KvK Battle Phase Record",
         statBattleBadge: "80% Win Rate",
         statBattleDesc: "Disciplined rally timing, shared garrison defense, and unified castle control.",
+        tfStatusLabel: "Transfer Status",
+        tfStatusVal: "● Open (Regular & Special)",
+        tfCapLabel: "Power Cap / Invites",
+        tfCapVal: "Contact R5 for Current Cap",
         rulesKicker: "KINGDOM CHARTER",
         rulesTitle: "Server #2107 Common Rules",
         rulesSub: "Shared rules enforced equally across all alliances to preserve troop strength for KvK and maintain a peaceful environment.",
@@ -895,15 +988,24 @@
         rule4Item1: "Individual players and small cohesive groups are warmly welcomed into existing NAP6 alliances.",
         rule4Item2: "Both Regular and Special Transfer Invites are coordinated transparently by kingdom leadership.",
         rule4Item3: "Select your preferred alliance in the NAP6 Alliance Menu to copy the Leader's coordinates and whisper in-game.",
+        rule4Item4: "We especially welcome dedicated players who consistently save speedups and resources for KvK victory.",
         bottomCtaBtn: "View NAP6 Alliance Menu & Leader Coordinates →",
         menuKicker: "SELECT AN ALLIANCE",
         menuTitle: "NAP6 Alliance Directory",
         menuSub: "Tap an alliance below to view its introduction, UTC event schedule, and Alliance Leader coordinates.",
+        recruitLabel: "Recruitment Focus:",
         schedBoxTitle: "Event Schedule (UTC)",
         contactBoxTitle: "Alliance Leader & Coordinates",
         leaderLabel: "Alliance Leader (R5)",
         copyBtn: "Copy In-Game Coordinates",
         copiedToast: "Coordinates copied: ",
+        evBt1: "Bear Trap 1 (BT1)",
+        evBt2: "Bear Trap 2 (BT2)",
+        evBt3: "Bear Trap 3 (BT3)",
+        evVikings: "Vikings",
+        evL1: "Swordland / Tri-Alliance (L1)",
+        evL2: "Swordland / Tri-Alliance (L2)",
+        localPrefix: "Your Local: ",
         utcNote: "* Swordland & Tri-Alliance generally follow L1/L2 timings and may adjust by alliance vote.",
         currentUtcLabel: "Current UTC:",
         footerText: "Kingshot Server #2107 • NAP6 Unified Community Portal"
@@ -920,6 +1022,10 @@
         statBattleLabel: "KvK 전쟁 단계 전적",
         statBattleBadge: "승률 80%",
         statBattleDesc: "체계적인 집결 타이밍과 상호 지원 수비를 통한 안정적인 캐슬 방어.",
+        tfStatusLabel: "이민 모집 현황",
+        tfStatusVal: "● 모집 중 (일반 / 특별 초대)",
+        tfCapLabel: "이민 투력 제한",
+        tfCapVal: "현재 상한선 연맹장 문의",
         rulesKicker: "왕국 헌장",
         rulesTitle: "#2107 서버 공통 규칙",
         rulesSub: "KvK 병력 보존과 쾌적한 서버 환경 유지를 위해 모든 연맹에 동일하게 적용되는 공통 규칙입니다.",
@@ -939,15 +1045,24 @@
         rule4Item1: "개별 유저 및 소규모 그룹 단위의 이민을 환영하며 기존 NAP6 연맹에 합류할 수 있습니다.",
         rule4Item2: "일반 초대권 및 특별 초대권은 왕국 수뇌부 조율을 통해 투명하게 배정됩니다.",
         rule4Item3: "상단 「NAP6 연맹 메뉴판」에서 희망 연맹을 선택해 연맹장 좌표를 복사하고 귓속말로 문의하세요.",
+        rule4Item4: "KvK 승리를 위해 평소에 가속과 자원을 꾸준히 모으는 성실한 유저를 특히 환영합니다.",
         bottomCtaBtn: "NAP6 연맹 메뉴판 및 연맹장 좌표 보러가기 →",
         menuKicker: "연맹 선택",
         menuTitle: "NAP6 연맹 메뉴판",
         menuSub: "아래 연맹 버튼을 선택하면 해당 연맹의 상세 소개, UTC 이벤트 시간표, 연맹장 좌표를 확인할 수 있습니다.",
+        recruitLabel: "모집 방향:",
         schedBoxTitle: "정기 이벤트 시간표 (UTC)",
         contactBoxTitle: "연맹장 및 서버 좌표",
         leaderLabel: "연맹장 (R5)",
         copyBtn: "인게임 좌표 복사하기",
         copiedToast: "좌표가 복사되었습니다: ",
+        evBt1: "곰 사냥 1팀 (BT1)",
+        evBt2: "곰 사냥 2팀 (BT2)",
+        evBt3: "곰 사냥 3팀 (BT3)",
+        evVikings: "바이킹 약탈",
+        evL1: "성검 / 삼대연맹전 (L1)",
+        evL2: "성검 / 삼대연맹전 (L2)",
+        localPrefix: "내 현지 시간: ",
         utcNote: "* 성검 쟁탈전과 삼대연맹전은 일반적으로 L1/L2 시간을 따르며 연맹 투표로 조정될 수 있습니다.",
         currentUtcLabel: "현재 UTC 시간:",
         footerText: "킹샷(Kingshot) #2107 서버 • NAP6 통합 안내 포털"
@@ -957,18 +1072,47 @@
     let currentLang = "en";
     let selectedAllianceIndex = 0;
 
-    function switchView(viewName) {
+    function formatUtcWithLocal(utcStr) {
+      if (!utcStr || utcStr === "-") return utcStr;
+      const match = utcStr.match(/(\d{1,2}):(\d{2})\s*UTC/);
+      if (!match) return utcStr;
+      const utcH = parseInt(match[1], 10);
+      const utcM = parseInt(match[2], 10);
+      const d = new Date();
+      d.setUTCHours(utcH, utcM, 0, 0);
+      const localH = String(d.getHours()).padStart(2, "0");
+      const localM = String(d.getMinutes()).padStart(2, "0");
+      const prefix = i18n[currentLang].localPrefix;
+      return `${utcStr}<span class="local-time-hint">(${prefix}${localH}:${localM})</span>`;
+    }
+
+    function updateHash(viewName, allianceTag) {
+      if (viewName === "home") {
+        history.replaceState(null, "", "#home");
+      } else {
+        const tag = allianceTag || alliances[selectedAllianceIndex].tag;
+        history.replaceState(null, "", `#${tag}`);
+      }
+    }
+
+    function switchView(viewName, skipHash) {
       document.getElementById("view-home").classList.toggle("active", viewName === "home");
       document.getElementById("view-alliances").classList.toggle("active", viewName === "alliances");
       document.getElementById("tab-home").classList.toggle("active", viewName === "home");
       document.getElementById("tab-alliances").classList.toggle("active", viewName === "alliances");
+      if (!skipHash) {
+        updateHash(viewName);
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function selectAlliance(index) {
+    function selectAlliance(index, skipHash) {
       selectedAllianceIndex = index;
       renderAllianceMenu();
       renderSelectedAlliance();
+      if (!skipHash) {
+        updateHash("alliances", alliances[index].tag);
+      }
     }
 
     function renderAllianceMenu() {
@@ -989,14 +1133,23 @@
       const roleText = currentLang === "en" ? a.roleEn : a.roleKo;
       const titleText = currentLang === "en" ? a.titleEn : a.titleKo;
       const descText = currentLang === "en" ? a.descEn : a.descKo;
+      const reqText = currentLang === "en" ? a.reqEn : a.reqKo;
       const tags = currentLang === "en" ? a.tagsEn : a.tagsKo;
+
+      const bt1Val = currentLang === "ko" && a.bt1Ko ? a.bt1Ko : a.bt1;
+      const bt2Val = currentLang === "ko" && a.bt2Ko ? a.bt2Ko : a.bt2;
+      const bt3Val = currentLang === "ko" && a.bt3Ko ? a.bt3Ko : a.bt3;
+      const vikingsVal = currentLang === "ko" && a.vikingsKo ? a.vikingsKo : a.vikings;
+      const l1Val = currentLang === "ko" && a.l1Ko ? a.l1Ko : a.l1;
+      const l2Val = currentLang === "ko" && a.l2Ko ? a.l2Ko : a.l2;
+
       const coordDisplay = currentLang === "en"
         ? `Kingdom ${a.kingdom} | X: ${a.x} | Y: ${a.y}`
         : `왕국 ${a.kingdom} | X: ${a.x} | Y: ${a.y}`;
       const copyRaw = `${a.kingdom} X:${a.x} Y:${a.y}`;
 
-      const bt3Row = a.bt3 !== "-"
-        ? `<li><span class="sched-k">Bear Trap 3 (BT3)</span><span class="sched-v">${a.bt3}</span></li>`
+      const bt3Row = bt3Val !== "-"
+        ? `<li><span class="sched-k">${t.evBt3}</span><span class="sched-v">${formatUtcWithLocal(bt3Val)}</span></li>`
         : "";
 
       container.innerHTML = `
@@ -1011,6 +1164,10 @@
 
           <p class="detail-desc">${descText}</p>
 
+          <div class="recruit-strip">
+            <span><strong>${t.recruitLabel}</strong> ${reqText}</span>
+          </div>
+
           <div class="tag-row">
             ${tags.map(tag => `<span class="feature-tag">${tag}</span>`).join("")}
           </div>
@@ -1019,12 +1176,12 @@
             <div class="sub-box">
               <div class="sub-box-title">🕒 ${t.schedBoxTitle}</div>
               <ul class="sched-list">
-                <li><span class="sched-k">Bear Trap 1 (BT1)</span><span class="sched-v">${a.bt1}</span></li>
-                <li><span class="sched-k">Bear Trap 2 (BT2)</span><span class="sched-v">${a.bt2}</span></li>
+                <li><span class="sched-k">${t.evBt1}</span><span class="sched-v">${formatUtcWithLocal(bt1Val)}</span></li>
+                <li><span class="sched-k">${t.evBt2}</span><span class="sched-v">${formatUtcWithLocal(bt2Val)}</span></li>
                 ${bt3Row}
-                <li><span class="sched-k">Vikings</span><span class="sched-v">${a.vikings}</span></li>
-                <li><span class="sched-k">Swordland / Tri-Alliance (L1)</span><span class="sched-v">${a.l1}</span></li>
-                <li><span class="sched-k">Swordland / Tri-Alliance (L2)</span><span class="sched-v">${a.l2}</span></li>
+                <li><span class="sched-k">${t.evVikings}</span><span class="sched-v">${formatUtcWithLocal(vikingsVal)}</span></li>
+                <li><span class="sched-k">${t.evL1}</span><span class="sched-v">${formatUtcWithLocal(l1Val)}</span></li>
+                <li><span class="sched-k">${t.evL2}</span><span class="sched-v">${formatUtcWithLocal(l2Val)}</span></li>
               </ul>
             </div>
 
@@ -1116,7 +1273,24 @@
       document.getElementById("utc-clock").textContent = `${hh}:${mm}:${ss} UTC`;
     }
 
+    function initFromHash() {
+      const hash = window.location.hash.replace("#", "").toUpperCase();
+      if (!hash || hash === "HOME") return;
+      if (hash === "ALLIANCES") {
+        switchView("alliances", true);
+        return;
+      }
+      const foundIdx = alliances.findIndex(a => a.tag.toUpperCase() === hash);
+      if (foundIdx !== -1) {
+        selectAlliance(foundIdx, true);
+        switchView("alliances", true);
+      }
+    }
+
+    window.addEventListener("hashchange", initFromHash);
+
     setLang("en");
+    initFromHash();
     updateUtcClock();
     setInterval(updateUtcClock, 1000);
   </script>
