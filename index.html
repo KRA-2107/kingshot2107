@@ -16,14 +16,17 @@
 
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #131a26;
-      --surface-2: #1a2333;
-      --border: #263248;
-      --gold: #f5b942;
-      --gold-dim: rgba(245, 185, 66, 0.14);
-      --text: #eef2f8;
-      --muted: #9aa7bd;
+      --bg: #0c1017;
+      --surface: #131923;
+      --surface-2: #171f2b;
+      --border: #283242;
+      --border-gold: rgba(235, 191, 95, 0.48);
+      --gold: #ebbf5f;
+      --gold-light: #f6d583;
+      --gold-dark: #c79538;
+      --gold-dim: rgba(235, 191, 95, 0.12);
+      --text: #f3f6fb;
+      --muted: #98a4b8;
       --blue: #60a5fa;
       --green: #10b981;
     }
@@ -48,11 +51,12 @@
       padding: 0 18px;
     }
 
+    /* Sticky Top Header matching reference */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 15, 23, 0.94);
+      background: rgba(12, 16, 23, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -61,76 +65,121 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 60px;
+      height: 58px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.1rem;
+      gap: 9px;
+      font-weight: 900;
+      font-size: 1.08rem;
+      letter-spacing: 0.4px;
+      color: var(--gold);
     }
 
-    .brand-badge {
-      background: var(--gold);
-      color: #0b0f17;
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 900;
+    .brand-crown {
+      width: 22px;
+      height: 22px;
+      fill: var(--gold);
+      flex-shrink: 0;
     }
 
     .lang-toggle {
       display: flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lang-divider {
+      color: var(--border);
+      font-size: 0.85rem;
+      user-select: none;
     }
 
     .lang-btn {
       background: transparent;
       border: none;
       color: var(--muted);
-      padding: 5px 11px;
+      padding: 4px 8px;
       border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 800;
       cursor: pointer;
       transition: 0.2s;
     }
 
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
     .lang-btn.active {
-      background: var(--gold);
-      color: #0b0f17;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-color: var(--gold);
+      text-decoration-thickness: 2px;
+    }
+
+    /* Pill-shaped Split Main Tab Bar */
+    .main-tabs-wrap {
+      padding: 10px 0 14px;
+      border-top: 1px solid rgba(40, 50, 66, 0.65);
     }
 
     .main-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 10px 0 12px;
-      border-top: 1px solid rgba(38, 50, 72, 0.6);
+      background: #111620;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      position: relative;
     }
 
     .main-tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--muted);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.92rem;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
       font-weight: 800;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.22s ease;
       text-align: center;
+      position: relative;
     }
 
     .main-tab-btn.active {
-      background: var(--gold-dim);
+      background: linear-gradient(180deg, rgba(235, 191, 95, 0.18), rgba(235, 191, 95, 0.08));
       border-color: var(--gold);
-      color: var(--gold);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(235, 191, 95, 0.16);
+    }
+
+    .main-tab-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 6px var(--gold);
+    }
+
+    .sub-portal-strip {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      color: var(--muted);
+      padding: 8px 0;
+      background: #0e131c;
+      border-bottom: 1px solid var(--border);
     }
 
     .view-panel {
@@ -147,53 +196,107 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Royal Medieval Hero Banner */
     .hero {
-      padding: 44px 0 36px;
+      position: relative;
+      margin-top: 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      padding: 46px 22px 42px;
       text-align: center;
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at top center, rgba(245, 185, 66, 0.08), transparent 65%);
+      background:
+        linear-gradient(180deg, rgba(12, 16, 23, 0.58) 0%, rgba(12, 16, 23, 0.86) 72%, rgba(12, 16, 23, 0.96) 100%),
+        radial-gradient(circle at 22% 28%, rgba(72, 118, 178, 0.42), transparent 52%),
+        radial-gradient(circle at 78% 25%, rgba(214, 154, 58, 0.36), transparent 50%),
+        linear-gradient(135deg, #1b283b 0%, #243347 45%, #161e2b 100%);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Subtle castle battlements silhouette SVG overlay */
+    .hero-bg-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      background: var(--gold-dim);
-      border: 1px solid rgba(245, 185, 66, 0.35);
+      background: rgba(18, 24, 34, 0.85);
+      border: 1px solid rgba(235, 191, 95, 0.45);
       color: var(--gold);
-      padding: 5px 13px;
+      padding: 5px 15px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
       margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-size: clamp(1.75rem, 4vw, 2.7rem);
+      font-size: clamp(1.7rem, 4.2vw, 2.65rem);
       font-weight: 900;
-      line-height: 1.25;
-      margin-bottom: 14px;
+      line-height: 1.22;
+      margin-bottom: 12px;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
     }
 
     .hero p {
-      max-width: 680px;
-      margin: 0 auto 28px;
-      color: var(--muted);
-      font-size: 0.98rem;
+      max-width: 660px;
+      margin: 0 auto;
+      color: #d0d8e6;
+      font-size: 0.96rem;
+    }
+
+    /* Framed Outer Section Container matching screenshot */
+    .framed-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .panel-heading svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--gold);
+      flex-shrink: 0;
     }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 14px;
-      max-width: 660px;
-      margin: 0 auto;
     }
 
     .stat-card {
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 12px;
+      padding: 16px 18px;
       text-align: left;
     }
 
@@ -201,6 +304,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 6px;
     }
 
@@ -211,55 +315,61 @@
     }
 
     .stat-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 800;
       padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(16, 185, 129, 0.15);
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       color: var(--green);
+      white-space: nowrap;
+    }
+
+    .stat-badge.gold-badge {
+      background: rgba(235, 191, 95, 0.14);
+      border-color: rgba(235, 191, 95, 0.35);
+      color: var(--gold);
     }
 
     .stat-value {
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       font-weight: 900;
+      color: #ffffff;
       margin-bottom: 4px;
     }
 
     .stat-desc {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
     }
 
     .transfer-box {
-      max-width: 660px;
-      margin: 18px auto 0;
-      background: var(--surface);
+      margin-top: 14px;
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      border-radius: 11px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: center;
       align-items: center;
-      text-align: left;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      text-align: center;
     }
 
-    @media (max-width: 540px) {
-      .transfer-box {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
+    .tf-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .tf-item-label {
-      font-size: 0.76rem;
       color: var(--muted);
       font-weight: 600;
-      margin-bottom: 2px;
     }
 
     .tf-item-val {
-      font-size: 0.92rem;
       font-weight: 800;
       color: var(--text);
     }
@@ -268,68 +378,101 @@
       color: var(--green);
     }
 
-    .section-header {
-      text-align: center;
-      margin: 36px 0 24px;
+    .tf-dot {
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    /* Rules Cards with Numbered Circular Gold Badges */
+    .rules-header-wrap {
+      margin-bottom: 16px;
     }
 
     .section-kicker {
-      color: var(--gold);
-      font-size: 0.82rem;
+      color: var(--muted);
+      font-size: 0.75rem;
       font-weight: 800;
-      letter-spacing: 0.8px;
-      margin-bottom: 4px;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
     }
 
     .section-title {
-      font-size: 1.65rem;
+      font-size: 1.25rem;
       font-weight: 900;
-      margin-bottom: 8px;
+      color: #ffffff;
+      margin-bottom: 4px;
     }
 
     .section-sub {
       color: var(--muted);
-      max-width: 640px;
-      margin: 0 auto;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
 
     .rules-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
 
+    @media (max-width: 720px) {
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .rule-card {
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .rule-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .rule-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(235, 191, 95, 0.14);
+      border: 1px solid rgba(235, 191, 95, 0.45);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .rule-card h3 {
-      font-size: 1rem;
-      color: var(--gold);
-      margin-bottom: 10px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #ffffff;
     }
 
     .rule-card ul {
       padding-left: 18px;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .rule-card li {
       margin-bottom: 6px;
     }
 
-    /* Sanctuary & Fortress Distribution Card */
+    /* Sanctuary & Fortress Distribution Box */
     .facility-box {
-      margin-top: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+      margin-top: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 16px 18px;
     }
 
     .facility-header {
@@ -338,29 +481,29 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .facility-title {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 900;
       color: var(--gold);
     }
 
     .facility-badge {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 6px;
       background: var(--gold-dim);
-      border: 1px solid rgba(245, 185, 66, 0.35);
+      border: 1px solid rgba(235, 191, 95, 0.35);
       color: var(--gold);
     }
 
     .facility-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     @media (max-width: 680px) {
@@ -370,33 +513,33 @@
     }
 
     .facility-sub {
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px;
+      padding: 13px;
     }
 
     .facility-sub-title {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       padding-bottom: 6px;
-      border-bottom: 1px solid rgba(38, 50, 72, 0.8);
+      border-bottom: 1px solid rgba(40, 50, 66, 0.85);
     }
 
     .facility-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .f-chip {
-      background: #0b0f17;
+      background: #0c1017;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.82rem;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -411,7 +554,7 @@
     }
 
     .bottom-cta-wrap {
-      margin-top: 28px;
+      margin-top: 22px;
       text-align: center;
     }
 
@@ -422,74 +565,73 @@
       gap: 8px;
       width: 100%;
       max-width: 520px;
-      background: var(--gold);
-      color: #0b0f17;
-      border: none;
-      padding: 15px 22px;
-      border-radius: 12px;
-      font-size: 1rem;
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      color: #14110a;
+      border: 1px solid #fae19e;
+      padding: 14px 22px;
+      border-radius: 11px;
+      font-size: 0.98rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(245, 185, 66, 0.22);
+      box-shadow: 0 6px 20px rgba(235, 191, 95, 0.25);
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
     .bottom-cta-btn:hover {
-      filter: brightness(1.07);
+      filter: brightness(1.06);
       transform: translateY(-1px);
     }
 
+    /* NAP6 Alliance Directory Grid (3x2 matching screenshot) */
     .alliance-menu-bar {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     @media (max-width: 600px) {
       .alliance-menu-bar {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
     .alliance-pill-btn {
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 12px 8px;
-      border-radius: 12px;
-      font-weight: 900;
-      font-size: 0.95rem;
+      padding: 13px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
       cursor: pointer;
       transition: 0.2s;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
+      gap: 5px;
+      text-align: center;
     }
 
-    .alliance-pill-btn span {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--muted);
+    .alliance-pill-btn:hover {
+      border-color: rgba(235, 191, 95, 0.5);
     }
 
     .alliance-pill-btn.active {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #0b0f17;
+      background: linear-gradient(180deg, #f3cf7a 0%, #dca842 100%);
+      border-color: #fbe3a1;
+      color: #15120b;
+      font-weight: 900;
+      box-shadow: 0 4px 16px rgba(235, 191, 95, 0.28);
     }
 
-    .alliance-pill-btn.active span {
-      color: #1e293b;
-    }
-
+    /* Inner Gold-Bordered Alliance Detail Card matching screenshot */
     .detail-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 20px;
+      background: #141923;
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
     }
 
     .detail-top {
@@ -497,41 +639,35 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .detail-tag {
-      font-size: 1.55rem;
-      font-weight: 900;
+      margin-bottom: 10px;
     }
 
     .detail-subtitle {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin-top: 2px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #ffffff;
     }
 
     .role-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 8px;
-      background: var(--gold-dim);
-      border: 1px solid rgba(245, 185, 66, 0.35);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(235, 191, 95, 0.14);
+      border: 1px solid rgba(235, 191, 95, 0.45);
       color: var(--gold);
       white-space: nowrap;
     }
 
     .role-badge.academy {
       background: rgba(59, 130, 246, 0.14);
-      border-color: rgba(59, 130, 246, 0.35);
+      border-color: rgba(59, 130, 246, 0.4);
       color: var(--blue);
     }
 
     .detail-desc {
-      color: var(--text);
-      font-size: 0.95rem;
+      color: #d4dce8;
+      font-size: 0.92rem;
       margin-bottom: 14px;
       line-height: 1.65;
     }
@@ -542,10 +678,10 @@
       gap: 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.84rem;
+      border-radius: 9px;
+      padding: 9px 13px;
+      margin-bottom: 12px;
+      font-size: 0.83rem;
     }
 
     .recruit-strip span strong {
@@ -555,24 +691,26 @@
     .tag-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
+      gap: 7px;
+      margin-bottom: 18px;
     }
 
     .feature-tag {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 8px;
+      padding: 4px 10px;
+      border-radius: 7px;
     }
 
     .detail-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(40, 50, 66, 0.8);
     }
 
     @media (max-width: 720px) {
@@ -581,26 +719,23 @@
       }
     }
 
-    .sub-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+    .sched-pane {
+      padding: 4px 4px 4px 0;
     }
 
     .sub-box-title {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: var(--gold);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      gap: 6px;
     }
 
     .sched-list {
       list-style: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .sched-list li {
@@ -608,8 +743,8 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
-      padding: 7px 0;
-      border-bottom: 1px solid rgba(38, 50, 72, 0.7);
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(40, 50, 66, 0.55);
     }
 
     .sched-list li:last-child {
@@ -620,6 +755,11 @@
       color: var(--muted);
     }
 
+    .sched-k::before {
+      content: "• ";
+      color: var(--gold);
+    }
+
     .sched-v {
       font-weight: 800;
       color: var(--text);
@@ -628,52 +768,69 @@
 
     .local-time-hint {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 600;
       color: var(--blue);
     }
 
+    /* Gold-bordered Leader & Coordinates Box matching screenshot */
     .leader-box {
+      background: #171d29;
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       height: 100%;
     }
 
-    .leader-name {
-      font-size: 1.15rem;
-      font-weight: 900;
-      margin-bottom: 6px;
+    .leader-info-list {
+      list-style: none;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+
+    .leader-info-list li {
+      margin-bottom: 5px;
+      color: #e2e8f0;
+    }
+
+    .leader-info-list li::before {
+      content: "• ";
+      color: var(--gold);
     }
 
     .coord-display {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--gold);
-      background: #0b0f17;
+      background: #0c1017;
       border: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 8px 10px;
       border-radius: 8px;
       text-align: center;
-      margin: 10px 0 12px;
+      margin-bottom: 10px;
     }
 
+    /* Outlined Dark-Gold Copy Button matching screenshot */
     .copy-btn {
       width: 100%;
-      background: var(--gold);
-      border: none;
-      color: #0b0f17;
-      padding: 11px 14px;
-      border-radius: 9px;
-      font-size: 0.9rem;
-      font-weight: 900;
+      background: rgba(235, 191, 95, 0.08);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
       cursor: pointer;
       transition: 0.2s;
     }
 
     .copy-btn:hover {
-      filter: brightness(1.08);
+      background: var(--gold);
+      color: #14110a;
     }
 
     .utc-bar {
@@ -682,11 +839,11 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.85rem;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
@@ -697,12 +854,12 @@
     }
 
     footer {
-      margin-top: 48px;
-      padding-top: 24px;
+      margin-top: 36px;
+      padding-top: 20px;
       border-top: 1px solid var(--border);
       text-align: center;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     .toast {
@@ -711,12 +868,12 @@
       left: 50%;
       transform: translateX(-50%) translateY(80px);
       background: var(--gold);
-      color: #0b0f17;
+      color: #14110a;
       padding: 10px 20px;
       border-radius: 999px;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 0.88rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
       opacity: 0;
       transition: 0.25s ease;
       z-index: 999;
@@ -734,40 +891,77 @@
     <div class="container">
       <div class="nav-top">
         <div class="brand">
-          <span class="brand-badge">2107</span>
+          <svg class="brand-crown" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+          </svg>
           <span>KINGSHOT #2107</span>
         </div>
         <div class="lang-toggle">
+          <button class="lang-btn" id="btn-ko" onclick="setLang('ko')">KR</button>
+          <span class="lang-divider">|</span>
           <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-          <button class="lang-btn" id="btn-ko" onclick="setLang('ko')">한국어</button>
         </div>
       </div>
 
-      <div class="main-tabs">
-        <button class="main-tab-btn active" id="tab-home" onclick="switchView('home')" data-i18n="tabHome">
-          Server Info & Rules
-        </button>
-        <button class="main-tab-btn" id="tab-alliances" onclick="switchView('alliances')" data-i18n="tabAlliances">
-          NAP6 Alliance Menu
-        </button>
+      <div class="main-tabs-wrap">
+        <div class="main-tabs">
+          <button class="main-tab-btn active" id="tab-home" onclick="switchView('home')" data-i18n="tabHome">
+            Server Info &amp; Rules
+          </button>
+          <button class="main-tab-btn" id="tab-alliances" onclick="switchView('alliances')" data-i18n="tabAlliances">
+            NAP6 Alliance Menu
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
+  <div class="sub-portal-strip">SERVER #2107 • NAP6 UNIFIED COMMUNITY PORTAL</div>
+
   <main class="container">
+    <!-- TAB 1: SERVER INFO & RULES -->
     <div class="view-panel active" id="view-home">
       <div class="hero">
-        <div class="pill" data-i18n="heroBadge">NAP6 UNIFIED KINGDOM • ZERO CIVIL WAR</div>
-        <h1 data-i18n="heroTitle">Six Alliances, One Kingdom.<br/>Welcome to Server #2107</h1>
-        <p data-i18n="heroSub">
-          An active, drama-free international server governed fairly by NAP6. Check our kingdom rules below or open the NAP6 Alliance Menu at the top to explore each alliance's introduction and UTC event schedule.
-        </p>
+        <!-- Decorative Medieval Castle & Banner SVG Backdrop -->
+        <svg class="hero-bg-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3b5b82"/>
+              <stop offset="50%" stop-color="#1e2b3c"/>
+              <stop offset="100%" stop-color="#0f1520"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="420" fill="url(#skyGrad)"/>
+          <!-- Castle Towers Silhouette -->
+          <path d="M0 420 V210 H45 V175 H75 V210 H105 V175 H135 V210 H180 V140 H210 V115 H235 V140 H265 V115 H290 V140 H320 V240 H430 V290 H770 V240 H880 V135 H910 V110 H935 V135 H965 V110 H990 V135 H1020 V205 H1065 V170 H1095 V205 H1125 V170 H1155 V205 H1200 V420 Z" fill="#0d131d"/>
+          <!-- Royal Banner -->
+          <path d="M125 225 H225 V355 L175 385 L125 355 Z" fill="#8f241e"/>
+          <path d="M133 232 H217 V348 L175 374 L133 348 Z" fill="none" stroke="#ebbf5f" stroke-width="3"/>
+        </svg>
+
+        <div class="hero-inner">
+          <div class="pill" data-i18n="heroBadge">SIX ALLIANCES, ONE KINGDOM</div>
+          <h1 data-i18n="heroTitle">WELCOME TO SERVER #2107</h1>
+          <p data-i18n="heroSub">
+            An active, drama-free international server governed fairly by NAP6. Check our kingdom rules below or open the NAP6 Alliance Menu at the top to explore each alliance's introduction and UTC event schedule.
+          </p>
+        </div>
+      </div>
+
+      <!-- KvK War Record Framed Panel -->
+      <div class="framed-panel">
+        <div class="panel-heading">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.92 5H5l9 9 1-.94m4.96 6.06-.84.84a.996.996 0 0 1-1.41 0l-3.12-3.12-2.68 2.66-1.41-1.41 1.42-1.42L3 7.75V3h4.75l8.92 8.92 1.42-1.42 1.41 1.41-2.67 2.67 3.12 3.12c.4.4.4 1.03.01 1.42M16.25 3H21v4.75l-4.96 4.96-1.41-1.41L19 6.92V5h-1.92l-4.38 4.38-1.41-1.41L16.25 3z"/>
+          </svg>
+          <span data-i18n="kvkPanelTitle">KvK WAR RECORD</span>
+        </div>
 
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-top">
               <span class="stat-label" data-i18n="statPrepLabel">KvK Prep Phase Record</span>
-              <span class="stat-badge" data-i18n="statPrepBadge">Undefeated</span>
+              <span class="stat-badge" data-i18n="statPrepBadge">UNDEFEATED</span>
             </div>
             <div class="stat-value">5W - 0L</div>
             <div class="stat-desc" data-i18n="statPrepDesc">Kingdom-wide coordination and synchronized final-hour pushes across all NAP6 alliances.</div>
@@ -776,7 +970,7 @@
           <div class="stat-card">
             <div class="stat-top">
               <span class="stat-label" data-i18n="statBattleLabel">KvK Battle Phase Record</span>
-              <span class="stat-badge" data-i18n="statBattleBadge">80% Win Rate</span>
+              <span class="stat-badge gold-badge" data-i18n="statBattleBadge">80% WIN RATE</span>
             </div>
             <div class="stat-value">4W - 1L</div>
             <div class="stat-desc" data-i18n="statBattleDesc">Disciplined rally timing, shared garrison defense, and unified castle control.</div>
@@ -784,119 +978,138 @@
         </div>
 
         <div class="transfer-box">
-          <div>
-            <div class="tf-item-label" data-i18n="tfStatusLabel">Transfer Status</div>
-            <div class="tf-item-val open" data-i18n="tfStatusVal">● Open (Regular & Special)</div>
+          <div class="tf-pair">
+            <span class="tf-item-label" data-i18n="tfStatusLabel">Transfer Status:</span>
+            <span class="tf-item-val open" data-i18n="tfStatusVal">OPEN (Regular &amp; Special)</span>
           </div>
-          <div>
-            <div class="tf-item-label" data-i18n="tfCapLabel">Power Cap / Invites</div>
-            <div class="tf-item-val" data-i18n="tfCapVal">Contact R5 for Current Cap</div>
+          <span class="tf-dot">•</span>
+          <div class="tf-pair">
+            <span class="tf-item-label" data-i18n="tfCapLabel">Power Cap / Invites:</span>
+            <span class="tf-item-val" data-i18n="tfCapVal">Contact R5 for Current Cap</span>
           </div>
         </div>
       </div>
 
-      <div class="section-header">
-        <div class="section-kicker" data-i18n="rulesKicker">KINGDOM CHARTER</div>
-        <h2 class="section-title" data-i18n="rulesTitle">Server #2107 Common Rules</h2>
-        <p class="section-sub" data-i18n="rulesSub">
-          Shared rules enforced equally across all alliances to preserve troop strength for KvK and maintain a peaceful environment.
-        </p>
-      </div>
-
-      <div class="rules-grid">
-        <div class="rule-card">
-          <h3 data-i18n="rule1Title">1. Sunfire Castle & Facilities</h3>
-          <ul>
-            <li data-i18n="rule1Item1">Castle presidency rotates fairly among NAP6 alliances.</li>
-            <li data-i18n="rule1Item2">Internal castle battles use solo attacks only (no rallies) to save troops for KvK.</li>
-            <li data-i18n="rule1Item3">Sanctums and Fortresses are allocated peacefully through NAP6 agreement (see distribution below).</li>
-            <li data-i18n="rule1Item4">KvK is led by our two core alliances, [SLY] and [KRA], with castle and key leadership roles rotating fairly between them.</li>
-          </ul>
+      <!-- Server #2107 Common Rules Framed Panel -->
+      <div class="framed-panel">
+        <div class="rules-header-wrap">
+          <div class="section-kicker" data-i18n="rulesKicker">KINGDOM CHARTER</div>
+          <h2 class="section-title" data-i18n="rulesTitle">SERVER #2107 COMMON RULES</h2>
+          <p class="section-sub" data-i18n="rulesSub">
+            Shared rules enforced equally across all alliances to preserve troop strength for KvK and maintain a peaceful environment.
+          </p>
         </div>
 
-        <div class="rule-card">
-          <h3 data-i18n="rule2Title">2. Arena Etiquette</h3>
-          <ul>
-            <li data-i18n="rule2Item1">Do not attack members of your own alliance or allied NAP6 alliances when alternatives exist.</li>
-            <li data-i18n="rule2Item2">Use refresh first to avoid #2107 players; if unavoidable, target the lowest-ranked slot.</li>
-            <li data-i18n="rule2Item3">Do not hit the same #2107 player more than once per day.</li>
-          </ul>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <div class="rule-card-head">
+              <span class="rule-num">1</span>
+              <h3 data-i18n="rule1Title">Sunfire Castle &amp; Facilities</h3>
+            </div>
+            <ul>
+              <li data-i18n="rule1Item1">Castle presidency rotates fairly among NAP6 alliances.</li>
+              <li data-i18n="rule1Item2">Internal castle battles use solo attacks only (no rallies) to save troops for KvK.</li>
+              <li data-i18n="rule1Item3">Sanctums and Fortresses are allocated peacefully through NAP6 agreement (see distribution below).</li>
+              <li data-i18n="rule1Item4">KvK is led by our two core alliances, [SLY] and [KRA], with castle and key leadership roles rotating fairly between them.</li>
+            </ul>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-card-head">
+              <span class="rule-num">2</span>
+              <h3 data-i18n="rule2Title">Arena Etiquette</h3>
+            </div>
+            <ul>
+              <li data-i18n="rule2Item1">Do not attack members of your own alliance or allied NAP6 alliances when alternatives exist.</li>
+              <li data-i18n="rule2Item2">Use refresh first to avoid #2107 players; if unavoidable, target the lowest-ranked slot.</li>
+              <li data-i18n="rule2Item3">Do not hit the same #2107 player more than once per day.</li>
+            </ul>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-card-head">
+              <span class="rule-num">3</span>
+              <h3 data-i18n="rule3Title">All-Out (Kill Event) Rules</h3>
+            </div>
+            <ul>
+              <li data-i18n="rule3Item1">Gathering resource tiles are open to attack for everyone (including NAP6 tiles) during All-Out.</li>
+              <li data-i18n="rule3Item2">Attacking NAP6 alliance cities remains strictly prohibited.</li>
+              <li data-i18n="rule3Item3">Non-NAP cities are capped at a maximum of 2 hits.</li>
+            </ul>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-card-head">
+              <span class="rule-num">4</span>
+              <h3 data-i18n="rule4Title">Transfer &amp; Recruitment</h3>
+            </div>
+            <ul>
+              <li data-i18n="rule4Item1">Individual players and small cohesive groups are warmly welcomed into existing NAP6 alliances.</li>
+              <li data-i18n="rule4Item2">Both Regular and Special Transfer Invites are coordinated transparently by kingdom leadership.</li>
+              <li data-i18n="rule4Item3">Select your preferred alliance in the NAP6 Alliance Menu to copy the Leader's coordinates and whisper in-game.</li>
+              <li data-i18n="rule4Item4">We especially welcome dedicated players who consistently save speedups and resources for KvK victory.</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="rule-card">
-          <h3 data-i18n="rule3Title">3. All-Out (Kill Event) Rules</h3>
-          <ul>
-            <li data-i18n="rule3Item1">Gathering resource tiles are open to attack for everyone (including NAP6 tiles) during All-Out.</li>
-            <li data-i18n="rule3Item2">Attacking NAP6 alliance cities remains strictly prohibited.</li>
-            <li data-i18n="rule3Item3">Non-NAP cities are capped at a maximum of 2 hits.</li>
-          </ul>
-        </div>
-
-        <div class="rule-card">
-          <h3 data-i18n="rule4Title">4. Transfer & Recruitment</h3>
-          <ul>
-            <li data-i18n="rule4Item1">Individual players and small cohesive groups are warmly welcomed into existing NAP6 alliances.</li>
-            <li data-i18n="rule4Item2">Both Regular and Special Transfer Invites are coordinated transparently by kingdom leadership.</li>
-            <li data-i18n="rule4Item3">Select your preferred alliance in the NAP6 Alliance Menu to copy the Leader's coordinates and whisper in-game.</li>
-            <li data-i18n="rule4Item4">We especially welcome dedicated players who consistently save speedups and resources for KvK victory.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Sanctuary & Fortress Distribution Box -->
-      <div class="facility-box">
-        <div class="facility-header">
-          <div class="facility-title" data-i18n="facTitle">🏛️ NAP6 Sanctuary & Fortress Distribution</div>
-          <span class="facility-badge" data-i18n="facBadge">Peaceful Allocation</span>
-        </div>
-        <div class="facility-grid">
-          <div class="facility-sub">
-            <div class="facility-sub-title" data-i18n="sancSubTitle">Sanctuary Allocation (12 Total)</div>
-            <div class="facility-chips">
-              <div class="f-chip"><strong>[SLY]</strong> <span>#4, #9</span></div>
-              <div class="f-chip"><strong>[KRA]</strong> <span>#6, #10</span></div>
-              <div class="f-chip"><strong>[CAS]</strong> <span>#1, #5</span></div>
-              <div class="f-chip"><strong>[III]</strong> <span>#2, #12</span></div>
-              <div class="f-chip"><strong>[IND]</strong> <span>#8, #11</span></div>
-              <div class="f-chip"><strong>[GDR]</strong> <span>#3, #7</span></div>
+        <!-- Sanctuary & Fortress Distribution Box -->
+        <div class="facility-box">
+          <div class="facility-header">
+            <div class="facility-title" data-i18n="facTitle">🏛️ NAP6 Sanctuary &amp; Fortress Distribution</div>
+            <span class="facility-badge" data-i18n="facBadge">Peaceful Allocation</span>
+          </div>
+          <div class="facility-grid">
+            <div class="facility-sub">
+              <div class="facility-sub-title" data-i18n="sancSubTitle">Sanctuary Allocation (12 Total)</div>
+              <div class="facility-chips">
+                <div class="f-chip"><strong>[SLY]</strong> <span>#4, #9</span></div>
+                <div class="f-chip"><strong>[KRA]</strong> <span>#6, #10</span></div>
+                <div class="f-chip"><strong>[CAS]</strong> <span>#1, #5</span></div>
+                <div class="f-chip"><strong>[III]</strong> <span>#2, #12</span></div>
+                <div class="f-chip"><strong>[IND]</strong> <span>#8, #11</span></div>
+                <div class="f-chip"><strong>[GDR]</strong> <span>#3, #7</span></div>
+              </div>
+            </div>
+            <div class="facility-sub">
+              <div class="facility-sub-title" data-i18n="fortSubTitle">Fortress Allocation (4 Total)</div>
+              <div class="facility-chips">
+                <div class="f-chip"><strong>[SLY]</strong> <span>#4</span></div>
+                <div class="f-chip"><strong>[KRA]</strong> <span>#1</span></div>
+                <div class="f-chip"><strong>[IND] &amp; [CAS]</strong> <span data-i18n="fortRot2">#2 (Rotate)</span></div>
+                <div class="f-chip"><strong>[GDR] &amp; [III]</strong> <span data-i18n="fortRot3">#3 (Rotate)</span></div>
+              </div>
             </div>
           </div>
-          <div class="facility-sub">
-            <div class="facility-sub-title" data-i18n="fortSubTitle">Fortress Allocation (4 Total)</div>
-            <div class="facility-chips">
-              <div class="f-chip"><strong>[SLY]</strong> <span>#4</span></div>
-              <div class="f-chip"><strong>[KRA]</strong> <span>#1</span></div>
-              <div class="f-chip"><strong>[IND] &amp; [CAS]</strong> <span data-i18n="fortRot2">#2 (Rotate)</span></div>
-              <div class="f-chip"><strong>[GDR] &amp; [III]</strong> <span data-i18n="fortRot3">#3 (Rotate)</span></div>
-            </div>
-          </div>
         </div>
-      </div>
 
-      <div class="bottom-cta-wrap">
-        <button class="bottom-cta-btn" onclick="switchView('alliances')" data-i18n="bottomCtaBtn">
-          View NAP6 Alliance Menu & Leader Coordinates →
-        </button>
+        <div class="bottom-cta-wrap">
+          <button class="bottom-cta-btn" onclick="switchView('alliances')" data-i18n="bottomCtaBtn">
+            View NAP6 Alliance Menu &amp; Leader Coordinates →
+          </button>
+        </div>
       </div>
     </div>
 
+    <!-- TAB 2: NAP6 ALLIANCE DIRECTORY -->
     <div class="view-panel" id="view-alliances">
-      <div class="section-header">
-        <div class="section-kicker" data-i18n="menuKicker">SELECT AN ALLIANCE</div>
-        <h2 class="section-title" data-i18n="menuTitle">NAP6 Alliance Directory</h2>
-        <p class="section-sub" data-i18n="menuSub">
-          Tap an alliance below to view its introduction, UTC event schedule, and Alliance Leader coordinates.
-        </p>
-      </div>
+      <div class="framed-panel">
+        <div class="rules-header-wrap">
+          <div class="section-kicker" data-i18n="menuKicker">SELECT AN ALLIANCE</div>
+          <h2 class="section-title" data-i18n="menuTitle">NAP6 Alliance Directory</h2>
+          <p class="section-sub" data-i18n="menuSub">
+            Tap an alliance below to view its introduction, UTC event schedule, and Alliance Leader coordinates.
+          </p>
+        </div>
 
-      <div class="alliance-menu-bar" id="alliance-menu-bar"></div>
-      <div id="alliance-detail-container"></div>
+        <div class="alliance-menu-bar" id="alliance-menu-bar"></div>
+        <div id="alliance-detail-container"></div>
 
-      <div class="utc-bar">
-        <span data-i18n="utcNote">* Swordland & Tri-Alliance generally follow L1/L2 timings and may adjust by alliance vote.</span>
-        <div>
-          <span data-i18n="currentUtcLabel">Current UTC:</span>
-          <span class="utc-clock" id="utc-clock">--:--:--</span>
+        <div class="utc-bar">
+          <span data-i18n="utcNote">* Swordland &amp; Tri-Alliance generally follow L1/L2 timings and may adjust by alliance vote.</span>
+          <div>
+            <span data-i18n="currentUtcLabel">Current UTC:</span>
+            <span class="utc-clock" id="utc-clock">--:--:--</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1072,36 +1285,37 @@
       en: {
         tabHome: "Server Info & Rules",
         tabAlliances: "NAP6 Alliance Menu",
-        heroBadge: "NAP6 UNIFIED KINGDOM • ZERO CIVIL WAR",
-        heroTitle: "Six Alliances, One Kingdom.<br/>Welcome to Server #2107",
+        heroBadge: "SIX ALLIANCES, ONE KINGDOM",
+        heroTitle: "WELCOME TO SERVER #2107",
         heroSub: "An active, drama-free international server governed fairly by NAP6. Check our kingdom rules below or open the NAP6 Alliance Menu at the top to explore each alliance's introduction and UTC event schedule.",
+        kvkPanelTitle: "KvK WAR RECORD",
         statPrepLabel: "KvK Prep Phase Record",
-        statPrepBadge: "Undefeated",
+        statPrepBadge: "UNDEFEATED",
         statPrepDesc: "Kingdom-wide coordination and synchronized final-hour pushes across all NAP6 alliances.",
         statBattleLabel: "KvK Battle Phase Record",
-        statBattleBadge: "80% Win Rate",
+        statBattleBadge: "80% WIN RATE",
         statBattleDesc: "Disciplined rally timing, shared garrison defense, and unified castle control.",
-        tfStatusLabel: "Transfer Status",
-        tfStatusVal: "● Open (Regular & Special)",
-        tfCapLabel: "Power Cap / Invites",
+        tfStatusLabel: "Transfer Status:",
+        tfStatusVal: "OPEN (Regular & Special)",
+        tfCapLabel: "Power Cap / Invites:",
         tfCapVal: "Contact R5 for Current Cap",
         rulesKicker: "KINGDOM CHARTER",
-        rulesTitle: "Server #2107 Common Rules",
+        rulesTitle: "SERVER #2107 COMMON RULES",
         rulesSub: "Shared rules enforced equally across all alliances to preserve troop strength for KvK and maintain a peaceful environment.",
-        rule1Title: "1. Sunfire Castle & Facilities",
+        rule1Title: "Sunfire Castle & Facilities",
         rule1Item1: "Castle presidency rotates fairly among NAP6 alliances.",
         rule1Item2: "Internal castle battles use solo attacks only (no rallies) to save troops for KvK.",
         rule1Item3: "Sanctums and Fortresses are allocated peacefully through NAP6 agreement (see distribution below).",
         rule1Item4: "KvK is led by our two core alliances, [SLY] and [KRA], with castle and key leadership roles rotating fairly between them.",
-        rule2Title: "2. Arena Etiquette",
+        rule2Title: "Arena Etiquette",
         rule2Item1: "Do not attack members of your own alliance or allied NAP6 alliances when alternatives exist.",
         rule2Item2: "Use refresh first to avoid #2107 players; if unavoidable, target the lowest-ranked slot.",
         rule2Item3: "Do not hit the same #2107 player more than once per day.",
-        rule3Title: "3. All-Out (Kill Event) Rules",
+        rule3Title: "All-Out (Kill Event) Rules",
         rule3Item1: "Gathering resource tiles are open to attack for everyone (including NAP6 tiles) during All-Out.",
         rule3Item2: "Attacking NAP6 alliance cities remains strictly prohibited.",
         rule3Item3: "Non-NAP cities are capped at a maximum of 2 hits.",
-        rule4Title: "4. Transfer & Recruitment",
+        rule4Title: "Transfer & Recruitment",
         rule4Item1: "Individual players and small cohesive groups are warmly welcomed into existing NAP6 alliances.",
         rule4Item2: "Both Regular and Special Transfer Invites are coordinated transparently by kingdom leadership.",
         rule4Item3: "Select your preferred alliance in the NAP6 Alliance Menu to copy the Leader's coordinates and whisper in-game.",
@@ -1118,8 +1332,8 @@
         menuSub: "Tap an alliance below to view its introduction, UTC event schedule, and Alliance Leader coordinates.",
         recruitLabel: "Recruitment Focus:",
         schedBoxTitle: "Event Schedule (UTC)",
-        contactBoxTitle: "Alliance Leader & Coordinates",
-        leaderLabel: "Alliance Leader (R5)",
+        contactBoxTitle: "Leader & Coordinates",
+        leaderLabel: "Leader (R5):",
         copyBtn: "Copy In-Game Coordinates",
         copiedToast: "Coordinates copied: ",
         evBt1: "Bear Trap 1 (BT1)",
@@ -1134,38 +1348,39 @@
         footerText: "Kingshot Server #2107 • NAP6 Unified Community Portal"
       },
       ko: {
-        tabHome: "서버 소개 & 공통 규칙",
+        tabHome: "서버 소개 & 규칙",
         tabAlliances: "NAP6 연맹 메뉴판",
-        heroBadge: "NAP6 통합 왕국 • 내전 없는 평화 서버",
-        heroTitle: "여섯 개의 연맹, 하나의 왕국.<br/>#2107 서버에 오신 것을 환영합니다",
+        heroBadge: "여섯 개의 연맹, 하나의 왕국",
+        heroTitle: "WELCOME TO SERVER #2107",
         heroSub: "6개 연맹이 대등하게 협력하는 NAP6 평화 체제 서버입니다. 아래 서버 공통 규칙을 확인하시고, 상단 「NAP6 연맹 메뉴판」 탭에서 각 연맹 소개와 이벤트 시간표(UTC)를 확인하세요.",
-        statPrepLabel: "KvK 준비 단계 전적",
-        statPrepBadge: "전승 무패",
+        kvkPanelTitle: "KvK WAR RECORD (왕국 전쟁 전적)",
+        statPrepLabel: "KvK 준비 단계 (Prep Phase)",
+        statPrepBadge: "무패 UNDEFEATED",
         statPrepDesc: "NAP6 전 연맹의 단합된 작전과 최종 시간대 집중 투입으로 5전 전승 달성.",
-        statBattleLabel: "KvK 전쟁 단계 전적",
-        statBattleBadge: "승률 80%",
+        statBattleLabel: "KvK 전투 단계 (Battle Phase)",
+        statBattleBadge: "승률 80% WIN RATE",
         statBattleDesc: "체계적인 집결 타이밍과 상호 지원 수비를 통한 안정적인 캐슬 방어.",
-        tfStatusLabel: "이민 모집 현황",
-        tfStatusVal: "● 모집 중 (일반 / 특별 초대)",
-        tfCapLabel: "이민 투력 제한",
-        tfCapVal: "현재 상한선 연맹장 문의",
-        rulesKicker: "왕국 헌장",
-        rulesTitle: "#2107 서버 공통 규칙",
+        tfStatusLabel: "이적 상태:",
+        tfStatusVal: "OPEN (Regular & Special)",
+        tfCapLabel: "이적 문의:",
+        tfCapVal: "현재 상한선 연맹장(R5) 문의",
+        rulesKicker: "KINGDOM CHARTER",
+        rulesTitle: "SERVER #2107 COMMON RULES (왕국 헌장)",
         rulesSub: "KvK 병력 보존과 쾌적한 서버 환경 유지를 위해 모든 연맹에 동일하게 적용되는 공통 규칙입니다.",
-        rule1Title: "1. 캐슬전 및 성소·요새 운영",
+        rule1Title: "캐슬전 및 성소·요새 운영",
         rule1Item1: "국왕(캐슬)은 NAP6 연맹 간 공정한 로테이션으로 운영됩니다.",
         rule1Item2: "서버 내부 캐슬전은 KvK 병력 보존을 위해 집결(랠리) 없이 솔로 공격만 허용합니다.",
         rule1Item3: "성소와 요새는 NAP6 수뇌부 협의를 통해 분쟁 없이 공정하게 배분합니다 (하단 배분표 참조).",
         rule1Item4: "KvK는 양대 핵심 연맹인 [SLY]와 [KRA]가 주도하며, 성(캐슬) 및 주요 권한은 상호 로테이션 방식으로 공정하게 운영됩니다.",
-        rule2Title: "2. 경기장(Arena) 에티켓",
+        rule2Title: "경기장(Arena) 에티켓",
         rule2Item1: "같은 연맹원 및 NAP6 우호 연맹원 공격을 지양합니다.",
         rule2Item2: "새로고침을 우선 사용하여 #2107 유저를 피하고, 불가피할 경우 가장 낮은 순위를 선택합니다.",
         rule2Item3: "동일한 #2107 서버 유저를 하루 1회 초과하여 연속 공격하지 않습니다.",
-        rule3Title: "3. 올 아웃(All-Out) 이벤트 규칙",
+        rule3Title: "올 아웃(All-Out) 이벤트 규칙",
         rule3Item1: "올 아웃 기간에는 NAP6 타일을 포함한 모든 채집 중인 자원 타일을 누구나 공격할 수 있습니다.",
         rule3Item2: "NAP6 연맹원의 성(도시) 공격은 엄격히 금지됩니다.",
         rule3Item3: "비NAP 성 공격은 최대 2회까지만 허용됩니다.",
-        rule4Title: "4. 이민 및 영입 정책",
+        rule4Title: "이민 및 영입 정책",
         rule4Item1: "개별 유저 및 소규모 그룹 단위의 이민을 환영하며 기존 NAP6 연맹에 합류할 수 있습니다.",
         rule4Item2: "일반 초대권 및 특별 초대권은 왕국 수뇌부 조율을 통해 투명하게 배정됩니다.",
         rule4Item3: "상단 「NAP6 연맹 메뉴판」에서 희망 연맹을 선택해 연맹장 좌표를 복사하고 귓속말로 문의하세요.",
@@ -1183,7 +1398,7 @@
         recruitLabel: "모집 방향:",
         schedBoxTitle: "정기 이벤트 시간표 (UTC)",
         contactBoxTitle: "연맹장 및 서버 좌표",
-        leaderLabel: "연맹장 (R5)",
+        leaderLabel: "연맹장 (R5):",
         copyBtn: "인게임 좌표 복사하기",
         copiedToast: "좌표가 복사되었습니다: ",
         evBt1: "곰 사냥 1팀 (BT1)",
@@ -1249,8 +1464,7 @@
       const bar = document.getElementById("alliance-menu-bar");
       bar.innerHTML = alliances.map((a, idx) => `
         <button class="alliance-pill-btn ${idx === selectedAllianceIndex ? "active" : ""}" onclick="selectAlliance(${idx})">
-          [${a.tag}]
-          <span>${a.name}</span>
+          [${a.tag}] ${a.name}
         </button>
       `).join("");
     }
@@ -1285,10 +1499,7 @@
       container.innerHTML = `
         <div class="detail-card">
           <div class="detail-top">
-            <div>
-              <div class="detail-tag">[${a.tag}]</div>
-              <div class="detail-subtitle">${titleText}</div>
-            </div>
+            <div class="detail-subtitle">${titleText}</div>
             <span class="role-badge ${a.isAcademy ? "academy" : ""}">${roleText}</span>
           </div>
 
@@ -1303,8 +1514,8 @@
           </div>
 
           <div class="detail-grid">
-            <div class="sub-box">
-              <div class="sub-box-title">🕒 ${t.schedBoxTitle}</div>
+            <div class="sched-pane">
+              <div class="sub-box-title">${t.schedBoxTitle}</div>
               <ul class="sched-list">
                 <li><span class="sched-k">${t.evBt1}</span><span class="sched-v">${formatUtcWithLocal(bt1Val)}</span></li>
                 <li><span class="sched-k">${t.evBt2}</span><span class="sched-v">${formatUtcWithLocal(bt2Val)}</span></li>
@@ -1315,17 +1526,16 @@
               </ul>
             </div>
 
-            <div class="sub-box">
-              <div class="leader-box">
-                <div>
-                  <div class="sub-box-title">📍 ${t.contactBoxTitle}</div>
-                  <div style="font-size:0.82rem; color:var(--muted);">${t.leaderLabel}</div>
-                  <div class="leader-name">${a.leader}</div>
-                </div>
-                <div>
-                  <div class="coord-display">${coordDisplay}</div>
-                  <button class="copy-btn" onclick="copyCoord('${copyRaw}')">${t.copyBtn}</button>
-                </div>
+            <div class="leader-box">
+              <div>
+                <div class="sub-box-title">${t.contactBoxTitle}</div>
+                <ul class="leader-info-list">
+                  <li>${t.leaderLabel} <strong>${a.leader}</strong></li>
+                </ul>
+              </div>
+              <div>
+                <div class="coord-display">${coordDisplay}</div>
+                <button class="copy-btn" onclick="copyCoord('${copyRaw}')">${t.copyBtn}</button>
               </div>
             </div>
           </div>
