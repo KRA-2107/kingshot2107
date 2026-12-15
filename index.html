@@ -323,6 +323,93 @@
       margin-bottom: 6px;
     }
 
+    /* Sanctuary & Fortress Distribution Card */
+    .facility-box {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .facility-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .facility-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .facility-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      color: var(--gold);
+    }
+
+    .facility-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .facility-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .facility-sub {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .facility-sub-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(38, 50, 72, 0.8);
+    }
+
+    .facility-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .f-chip {
+      background: #0b0f17;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .f-chip strong {
+      color: var(--gold);
+    }
+
+    .f-chip span {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
     .bottom-cta-wrap {
       margin-top: 28px;
       text-align: center;
@@ -722,7 +809,7 @@
           <ul>
             <li data-i18n="rule1Item1">Castle presidency rotates fairly among NAP6 alliances.</li>
             <li data-i18n="rule1Item2">Internal castle battles use solo attacks only (no rallies) to save troops for KvK.</li>
-            <li data-i18n="rule1Item3">Sanctums and Fortresses are allocated peacefully through NAP6 agreement.</li>
+            <li data-i18n="rule1Item3">Sanctuaries and Fortresses are allocated peacefully through NAP6 agreement (see distribution below).</li>
             <li data-i18n="rule1Item4">KvK is led by our two core alliances, [SLY] and [KRA], with castle and key leadership roles rotating fairly between them.</li>
           </ul>
         </div>
@@ -739,8 +826,8 @@
         <div class="rule-card">
           <h3 data-i18n="rule3Title">3. All-Out (Kill Event) Rules</h3>
           <ul>
-            <li data-i18n="rule3Item1">All gathering resource tiles (including NAP6) may be attacked during All-Out.</li>
-            <li data-i18n="rule3Item2">Attacking NAP6 alliance cities is strictly prohibited.</li>
+            <li data-i18n="rule3Item1">Gathering resource tiles are open to attack for everyone (including NAP6 tiles) during All-Out.</li>
+            <li data-i18n="rule3Item2">Attacking NAP6 alliance cities remains strictly prohibited.</li>
             <li data-i18n="rule3Item3">Non-NAP cities are capped at a maximum of 2 hits.</li>
           </ul>
         </div>
@@ -753,6 +840,36 @@
             <li data-i18n="rule4Item3">Select your preferred alliance in the NAP6 Alliance Menu to copy the Leader's coordinates and whisper in-game.</li>
             <li data-i18n="rule4Item4">We especially welcome dedicated players who consistently save speedups and resources for KvK victory.</li>
           </ul>
+        </div>
+      </div>
+
+      <!-- Sanctuary & Fortress Distribution Box -->
+      <div class="facility-box">
+        <div class="facility-header">
+          <div class="facility-title" data-i18n="facTitle">🏛️ NAP6 Sanctuary & Fortress Distribution</div>
+          <span class="facility-badge" data-i18n="facBadge">Peaceful Allocation</span>
+        </div>
+        <div class="facility-grid">
+          <div class="facility-sub">
+            <div class="facility-sub-title" data-i18n="sancSubTitle">Sanctuary Allocation (12 Total)</div>
+            <div class="facility-chips">
+              <div class="f-chip"><strong>[SLY]</strong> <span>#4, #9</span></div>
+              <div class="f-chip"><strong>[KRA]</strong> <span>#6, #10</span></div>
+              <div class="f-chip"><strong>[CAS]</strong> <span>#1, #5</span></div>
+              <div class="f-chip"><strong>[III]</strong> <span>#2, #12</span></div>
+              <div class="f-chip"><strong>[IND]</strong> <span>#8, #11</span></div>
+              <div class="f-chip"><strong>[GDR]</strong> <span>#3, #7</span></div>
+            </div>
+          </div>
+          <div class="facility-sub">
+            <div class="facility-sub-title" data-i18n="fortSubTitle">Fortress Allocation (4 Total)</div>
+            <div class="facility-chips">
+              <div class="f-chip"><strong>[SLY]</strong> <span>#4</span></div>
+              <div class="f-chip"><strong>[KRA]</strong> <span>#1</span></div>
+              <div class="f-chip"><strong>[IND] &amp; [CAS]</strong> <span data-i18n="fortRot2">#2 (Rotate)</span></div>
+              <div class="f-chip"><strong>[GDR] &amp; [III]</strong> <span data-i18n="fortRot3">#3 (Rotate)</span></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -875,26 +992,26 @@
       },
       {
         tag: "CAS",
-        name: "CrownedMadness",
+        name: "Crowned Madness",
         roleEn: "NAP6 Member",
         roleKo: "NAP6 정회원",
         isAcademy: false,
-        titleEn: "[CAS] CrownedMadness — NAP6 Alliance",
-        titleKo: "[CAS] CrownedMadness — NAP6 연맹",
-        descEn: "A key NAP6 alliance supporting server unity and teamwork. (Detailed alliance introduction coming soon)",
-        descKo: "안정적인 NAP6 체제 속에서 서버 화합과 지원을 아끼지 않는 핵심 연맹입니다. (상세 소개 업데이트 예정)",
-        reqEn: "Friendly & Active Players",
-        reqKo: "친화적 분위기 / 활발한 접속자",
-        tagsEn: ["#NAP6", "#ServerUnity", "#Teamwork"],
-        tagsKo: ["#NAP6정회원", "#서버화합", "#팀워크"],
+        titleEn: "Crowned Madness: NAP6 Member",
+        titleKo: "Crowned Madness: NAP6 정회원",
+        descEn: "An international alliance that never sleeps. CAS is a F2P-friendly dolphin pod with (mature) banter, competitive ambitions and meaningful opportunities to contribute in both KvK prep and battle. Inclusive and values-driven, our leadership puts community, player experience and collective achievement above individual glory. We love to win, but how we win matters. Come swim with us. 🐬",
+        descKo: "24시간 활기가 넘치는 다국적 연맹입니다. CAS는 무·소과금 유저도 편하게 어우러지는 분위기와 유쾌한 소통 속에서 KvK 준비 및 전쟁 단계 모두에 실질적으로 기여할 수 있는 기회를 제공합니다. 개인의 명예보다 커뮤니티와 팀워크, 공동의 성취를 우선하는 운영진과 함께 승리의 즐거움을 누려보세요. 🐬",
+        reqEn: "Community-minded & Competitive Players / All Spending Levels",
+        reqKo: "커뮤니티 중시 & 승부욕 있는 유저 / 과금 수준 무관",
+        tagsEn: ["#CommunityFirst", "#InclusiveCompetition", "#KvKImpact"],
+        tagsKo: ["#커뮤니티우선", "#포용적경쟁", "#KvK기여"],
         leader: "Kay",
         kingdom: "2107",
         x: "617",
         y: "447",
         bt1: "12:00 UTC",
-        bt2: "19:00 UTC",
+        bt2: "20:00 UTC",
         bt3: "-",
-        vikings: "19:00 UTC",
+        vikings: "20:00 UTC",
         l1: "19:00 UTC",
         l2: "14:00 UTC"
       },
@@ -974,21 +1091,27 @@
         rule1Title: "1. Sunfire Castle & Facilities",
         rule1Item1: "Castle presidency rotates fairly among NAP6 alliances.",
         rule1Item2: "Internal castle battles use solo attacks only (no rallies) to save troops for KvK.",
-        rule1Item3: "Sanctums and Fortresses are allocated peacefully through NAP6 agreement.",
+        rule1Item3: "Sanctums and Fortresses are allocated peacefully through NAP6 agreement (see distribution below).",
         rule1Item4: "KvK is led by our two core alliances, [SLY] and [KRA], with castle and key leadership roles rotating fairly between them.",
         rule2Title: "2. Arena Etiquette",
         rule2Item1: "Do not attack members of your own alliance or allied NAP6 alliances when alternatives exist.",
         rule2Item2: "Use refresh first to avoid #2107 players; if unavoidable, target the lowest-ranked slot.",
         rule2Item3: "Do not hit the same #2107 player more than once per day.",
         rule3Title: "3. All-Out (Kill Event) Rules",
-        rule3Item1: "All gathering resource tiles (including NAP6) may be attacked during All-Out.",
-        rule3Item2: "Attacking NAP6 alliance cities is strictly prohibited.",
+        rule3Item1: "Gathering resource tiles are open to attack for everyone (including NAP6 tiles) during All-Out.",
+        rule3Item2: "Attacking NAP6 alliance cities remains strictly prohibited.",
         rule3Item3: "Non-NAP cities are capped at a maximum of 2 hits.",
         rule4Title: "4. Transfer & Recruitment",
         rule4Item1: "Individual players and small cohesive groups are warmly welcomed into existing NAP6 alliances.",
         rule4Item2: "Both Regular and Special Transfer Invites are coordinated transparently by kingdom leadership.",
         rule4Item3: "Select your preferred alliance in the NAP6 Alliance Menu to copy the Leader's coordinates and whisper in-game.",
         rule4Item4: "We especially welcome dedicated players who consistently save speedups and resources for KvK victory.",
+        facTitle: "🏛️ NAP6 Sanctuary & Fortress Distribution",
+        facBadge: "Peaceful Allocation",
+        sancSubTitle: "Sanctuary Allocation (12 Total)",
+        fortSubTitle: "Fortress Allocation (4 Total)",
+        fortRot2: "#2 (Rotate)",
+        fortRot3: "#3 (Rotate)",
         bottomCtaBtn: "View NAP6 Alliance Menu & Leader Coordinates →",
         menuKicker: "SELECT AN ALLIANCE",
         menuTitle: "NAP6 Alliance Directory",
@@ -1003,8 +1126,8 @@
         evBt2: "Bear Trap 2 (BT2)",
         evBt3: "Bear Trap 3 (BT3)",
         evVikings: "Vikings",
-        evL1: "Swordland / Tri-Alliance (L1)",
-        evL2: "Swordland / Tri-Alliance (L2)",
+        evL1: "Swordland / Tri-Alliance (Legion 1)",
+        evL2: "Swordland / Tri-Alliance (Legion 2)",
         localPrefix: "Your Local: ",
         utcNote: "* Swordland & Tri-Alliance generally follow L1/L2 timings and may adjust by alliance vote.",
         currentUtcLabel: "Current UTC:",
@@ -1032,14 +1155,14 @@
         rule1Title: "1. 캐슬전 및 성소·요새 운영",
         rule1Item1: "국왕(캐슬)은 NAP6 연맹 간 공정한 로테이션으로 운영됩니다.",
         rule1Item2: "서버 내부 캐슬전은 KvK 병력 보존을 위해 집결(랠리) 없이 솔로 공격만 허용합니다.",
-        rule1Item3: "성소와 요새는 NAP6 수뇌부 협의를 통해 분쟁 없이 공정하게 배분합니다.",
+        rule1Item3: "성소와 요새는 NAP6 수뇌부 협의를 통해 분쟁 없이 공정하게 배분합니다 (하단 배분표 참조).",
         rule1Item4: "KvK는 양대 핵심 연맹인 [SLY]와 [KRA]가 주도하며, 성(캐슬) 및 주요 권한은 상호 로테이션 방식으로 공정하게 운영됩니다.",
         rule2Title: "2. 경기장(Arena) 에티켓",
         rule2Item1: "같은 연맹원 및 NAP6 우호 연맹원 공격을 지양합니다.",
         rule2Item2: "새로고침을 우선 사용하여 #2107 유저를 피하고, 불가피할 경우 가장 낮은 순위를 선택합니다.",
         rule2Item3: "동일한 #2107 서버 유저를 하루 1회 초과하여 연속 공격하지 않습니다.",
         rule3Title: "3. 올 아웃(All-Out) 이벤트 규칙",
-        rule3Item1: "올 아웃 기간에는 NAP6 여부를 불문하고 모든 채집 중인 자원 타일을 공격할 수 있습니다.",
+        rule3Item1: "올 아웃 기간에는 NAP6 타일을 포함한 모든 채집 중인 자원 타일을 누구나 공격할 수 있습니다.",
         rule3Item2: "NAP6 연맹원의 성(도시) 공격은 엄격히 금지됩니다.",
         rule3Item3: "비NAP 성 공격은 최대 2회까지만 허용됩니다.",
         rule4Title: "4. 이민 및 영입 정책",
@@ -1047,6 +1170,12 @@
         rule4Item2: "일반 초대권 및 특별 초대권은 왕국 수뇌부 조율을 통해 투명하게 배정됩니다.",
         rule4Item3: "상단 「NAP6 연맹 메뉴판」에서 희망 연맹을 선택해 연맹장 좌표를 복사하고 귓속말로 문의하세요.",
         rule4Item4: "KvK 승리를 위해 평소에 가속과 자원을 꾸준히 모으는 성실한 유저를 특히 환영합니다.",
+        facTitle: "🏛️ NAP6 성소(Sanctuary) 및 요새(Fortress) 배분 현황",
+        facBadge: "평화 합의 배분",
+        sancSubTitle: "성소 배분 (총 12개)",
+        fortSubTitle: "요새 배분 (총 4개)",
+        fortRot2: "#2 (로테이션)",
+        fortRot3: "#3 (로테이션)",
         bottomCtaBtn: "NAP6 연맹 메뉴판 및 연맹장 좌표 보러가기 →",
         menuKicker: "연맹 선택",
         menuTitle: "NAP6 연맹 메뉴판",
@@ -1061,8 +1190,8 @@
         evBt2: "곰 사냥 2팀 (BT2)",
         evBt3: "곰 사냥 3팀 (BT3)",
         evVikings: "바이킹 약탈",
-        evL1: "성검 / 삼대연맹전 (L1)",
-        evL2: "성검 / 삼대연맹전 (L2)",
+        evL1: "성검 / 삼대연맹전 (Legion 1)",
+        evL2: "성검 / 삼대연맹전 (Legion 2)",
         localPrefix: "내 현지 시간: ",
         utcNote: "* 성검 쟁탈전과 삼대연맹전은 일반적으로 L1/L2 시간을 따르며 연맹 투표로 조정될 수 있습니다.",
         currentUtcLabel: "현재 UTC 시간:",
