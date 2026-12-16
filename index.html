@@ -29,6 +29,7 @@
       --muted: #98a4b8;
       --blue: #60a5fa;
       --green: #10b981;
+      --discord: #5865F2;
     }
 
     * {
@@ -66,6 +67,7 @@
       justify-content: space-between;
       align-items: center;
       height: 58px;
+      gap: 10px;
     }
 
     .brand {
@@ -83,6 +85,40 @@
       height: 22px;
       fill: var(--gold);
       flex-shrink: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-discord-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(88, 101, 242, 0.16);
+      border: 1px solid rgba(88, 101, 242, 0.55);
+      color: #dbe1ff;
+      text-decoration: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .header-discord-btn:hover {
+      background: var(--discord);
+      border-color: var(--discord);
+      color: #ffffff;
+    }
+
+    .header-discord-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
     }
 
     .lang-toggle {
@@ -213,7 +249,6 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
-    /* Subtle castle battlements silhouette SVG overlay */
     .hero-bg-art {
       position: absolute;
       inset: 0;
@@ -254,9 +289,65 @@
 
     .hero p {
       max-width: 660px;
-      margin: 0 auto;
+      margin: 0 auto 22px;
       color: #d0d8e6;
       font-size: 0.96rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .discord-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--discord);
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(88, 101, 242, 0.32);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .discord-cta-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .discord-cta-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .hero-secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(19, 25, 35, 0.85);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .hero-secondary-btn:hover {
+      background: rgba(235, 191, 95, 0.14);
     }
 
     /* Framed Outer Section Container matching screenshot */
@@ -381,6 +472,16 @@
     .tf-dot {
       color: var(--muted);
       font-weight: 900;
+    }
+
+    .tf-discord-link {
+      color: #93a3ff;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .tf-discord-link:hover {
+      text-decoration: underline;
     }
 
     /* Rules Cards with Numbered Circular Gold Badges */
@@ -555,7 +656,11 @@
 
     .bottom-cta-wrap {
       margin-top: 22px;
-      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .bottom-cta-btn {
@@ -563,14 +668,14 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      width: 100%;
-      max-width: 520px;
+      flex: 1 1 320px;
+      max-width: 480px;
       background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
       color: #14110a;
       border: 1px solid #fae19e;
       padding: 14px 22px;
       border-radius: 11px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(235, 191, 95, 0.25);
@@ -826,11 +931,41 @@
       font-weight: 800;
       cursor: pointer;
       transition: 0.2s;
+      margin-bottom: 8px;
     }
 
     .copy-btn:hover {
       background: var(--gold);
       color: #14110a;
+    }
+
+    .card-discord-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      background: rgba(88, 101, 242, 0.16);
+      border: 1px solid rgba(88, 101, 242, 0.55);
+      color: #dbe1ff;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      transition: 0.2s;
+    }
+
+    .card-discord-btn:hover {
+      background: var(--discord);
+      border-color: var(--discord);
+      color: #ffffff;
+    }
+
+    .card-discord-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
     }
 
     .utc-bar {
@@ -853,9 +988,26 @@
       color: var(--gold);
     }
 
+    /* Official Communication Footer Section */
+    .community-footer-box {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .community-footer-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
     footer {
-      margin-top: 36px;
-      padding-top: 20px;
+      margin-top: 24px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
       text-align: center;
       color: var(--muted);
@@ -896,10 +1048,20 @@
           </svg>
           <span>KINGSHOT #2107</span>
         </div>
-        <div class="lang-toggle">
-          <button class="lang-btn" id="btn-ko" onclick="setLang('ko')">KR</button>
-          <span class="lang-divider">|</span>
-          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+
+        <div class="nav-actions">
+          <a href="https://discord.gg/JnYgWf5YD" target="_blank" rel="noopener noreferrer" class="header-discord-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+            </svg>
+            <span data-i18n="headerDiscord">Discord</span>
+          </a>
+
+          <div class="lang-toggle">
+            <button class="lang-btn" id="btn-ko" onclick="setLang('ko')">KR</button>
+            <span class="lang-divider">|</span>
+            <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          </div>
         </div>
       </div>
 
@@ -932,9 +1094,7 @@
             </linearGradient>
           </defs>
           <rect width="1200" height="420" fill="url(#skyGrad)"/>
-          <!-- Castle Towers Silhouette -->
           <path d="M0 420 V210 H45 V175 H75 V210 H105 V175 H135 V210 H180 V140 H210 V115 H235 V140 H265 V115 H290 V140 H320 V240 H430 V290 H770 V240 H880 V135 H910 V110 H935 V135 H965 V110 H990 V135 H1020 V205 H1065 V170 H1095 V205 H1125 V170 H1155 V205 H1200 V420 Z" fill="#0d131d"/>
-          <!-- Royal Banner -->
           <path d="M125 225 H225 V355 L175 385 L125 355 Z" fill="#8f241e"/>
           <path d="M133 232 H217 V348 L175 374 L133 348 Z" fill="none" stroke="#ebbf5f" stroke-width="3"/>
         </svg>
@@ -945,6 +1105,17 @@
           <p data-i18n="heroSub">
             An active, drama-free international server governed fairly by NAP6. Check our kingdom rules below or open the NAP6 Alliance Menu at the top to explore each alliance's introduction and UTC event schedule.
           </p>
+          <div class="hero-cta-row">
+            <a href="https://discord.gg/JnYgWf5YD" target="_blank" rel="noopener noreferrer" class="discord-cta-btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+              <span data-i18n="heroDiscordBtn">Join Official #2107 Discord</span>
+            </a>
+            <button class="hero-secondary-btn" onclick="switchView('alliances')" data-i18n="heroAlliancesBtn">
+              Explore NAP6 Alliances →
+            </button>
+          </div>
         </div>
       </div>
 
@@ -985,8 +1156,12 @@
           <span class="tf-dot">•</span>
           <div class="tf-pair">
             <span class="tf-item-label" data-i18n="tfCapLabel">Power Cap / Invites:</span>
-            <span class="tf-item-val" data-i18n="tfCapVal">Contact R5 for Current Cap</span>
+            <span class="tf-item-val" data-i18n="tfCapVal">Contact R5 or Join Discord</span>
           </div>
+          <span class="tf-dot">•</span>
+          <a href="https://discord.gg/JnYgWf5YD" target="_blank" rel="noopener noreferrer" class="tf-discord-link" data-i18n="tfDiscordLink">
+            discord.gg/JnYgWf5YD ↗
+          </a>
         </div>
       </div>
 
@@ -1046,7 +1221,7 @@
             <ul>
               <li data-i18n="rule4Item1">Individual players and small cohesive groups are warmly welcomed into existing NAP6 alliances.</li>
               <li data-i18n="rule4Item2">Both Regular and Special Transfer Invites are coordinated transparently by kingdom leadership.</li>
-              <li data-i18n="rule4Item3">Select your preferred alliance in the NAP6 Alliance Menu to copy the Leader's coordinates and whisper in-game.</li>
+              <li data-i18n="rule4Item3">Select your preferred alliance in the NAP6 Alliance Menu to copy the Leader's coordinates and whisper in-game, or reach out via our official Discord.</li>
               <li data-i18n="rule4Item4">We especially welcome dedicated players who consistently save speedups and resources for KvK victory.</li>
             </ul>
           </div>
@@ -1112,6 +1287,17 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Official Discord Channel Box -->
+    <div class="community-footer-box">
+      <div class="community-footer-title" data-i18n="commFooterTitle">Server #2107 Official Communication Channel</div>
+      <a href="https://discord.gg/JnYgWf5YD" target="_blank" rel="noopener noreferrer" class="discord-cta-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+        </svg>
+        <span data-i18n="commFooterDiscordBtn">Official #2107 Discord Channel (discord.gg/JnYgWf5YD)</span>
+      </a>
     </div>
 
     <footer>
@@ -1272,22 +1458,25 @@
         kingdom: "2107",
         x: "780",
         y: "482",
-        bt1: "11:00 UTC",
-        bt2: "01:00 UTC",
+        bt1: "11:30 UTC",
+        bt2: "02:00 UTC",
         bt3: "-",
-        vikings: "13:00 UTC",
-        l1: "12:00 UTC",
+        vikings: "16:00 UTC",
+        l1: "02:00 UTC",
         l2: "14:00 UTC"
       }
     ];
 
     const i18n = {
       en: {
+        headerDiscord: "Discord",
         tabHome: "Server Info & Rules",
         tabAlliances: "NAP6 Alliance Menu",
         heroBadge: "SIX ALLIANCES, ONE KINGDOM",
         heroTitle: "WELCOME TO SERVER #2107",
         heroSub: "An active, drama-free international server governed fairly by NAP6. Check our kingdom rules below or open the NAP6 Alliance Menu at the top to explore each alliance's introduction and UTC event schedule.",
+        heroDiscordBtn: "Join Official #2107 Discord",
+        heroAlliancesBtn: "Explore NAP6 Alliances →",
         kvkPanelTitle: "KvK WAR RECORD",
         statPrepLabel: "KvK Prep Phase Record",
         statPrepBadge: "UNDEFEATED",
@@ -1298,7 +1487,8 @@
         tfStatusLabel: "Transfer Status:",
         tfStatusVal: "OPEN (Regular & Special)",
         tfCapLabel: "Power Cap / Invites:",
-        tfCapVal: "Contact R5 for Current Cap",
+        tfCapVal: "Contact R5 or Join Discord",
+        tfDiscordLink: "discord.gg/JnYgWf5YD ↗",
         rulesKicker: "KINGDOM CHARTER",
         rulesTitle: "SERVER #2107 COMMON RULES",
         rulesSub: "Shared rules enforced equally across all alliances to preserve troop strength for KvK and maintain a peaceful environment.",
@@ -1318,7 +1508,7 @@
         rule4Title: "Transfer & Recruitment",
         rule4Item1: "Individual players and small cohesive groups are warmly welcomed into existing NAP6 alliances.",
         rule4Item2: "Both Regular and Special Transfer Invites are coordinated transparently by kingdom leadership.",
-        rule4Item3: "Select your preferred alliance in the NAP6 Alliance Menu to copy the Leader's coordinates and whisper in-game.",
+        rule4Item3: "Select your preferred alliance in the NAP6 Alliance Menu to copy the Leader's coordinates and whisper in-game, or reach out via our official Discord.",
         rule4Item4: "We especially welcome dedicated players who consistently save speedups and resources for KvK victory.",
         facTitle: "🏛️ NAP6 Sanctuary & Fortress Distribution",
         facBadge: "Peaceful Allocation",
@@ -1335,6 +1525,7 @@
         contactBoxTitle: "Leader & Coordinates",
         leaderLabel: "Leader (R5):",
         copyBtn: "Copy In-Game Coordinates",
+        cardDiscordBtn: "Join Official #2107 Discord",
         copiedToast: "Coordinates copied: ",
         evBt1: "Bear Trap 1 (BT1)",
         evBt2: "Bear Trap 2 (BT2)",
@@ -1345,14 +1536,19 @@
         localPrefix: "Your Local: ",
         utcNote: "* Swordland & Tri-Alliance generally follow L1/L2 timings and may adjust by alliance vote.",
         currentUtcLabel: "Current UTC:",
+        commFooterTitle: "Server #2107 Official Communication Channel",
+        commFooterDiscordBtn: "Official #2107 Discord Channel (discord.gg/JnYgWf5YD)",
         footerText: "Kingshot Server #2107 • NAP6 Unified Community Portal"
       },
       ko: {
+        headerDiscord: "디스코드",
         tabHome: "서버 소개 & 규칙",
         tabAlliances: "NAP6 연맹 메뉴판",
         heroBadge: "여섯 개의 연맹, 하나의 왕국",
         heroTitle: "WELCOME TO SERVER #2107",
         heroSub: "6개 연맹이 대등하게 협력하는 NAP6 평화 체제 서버입니다. 아래 서버 공통 규칙을 확인하시고, 상단 「NAP6 연맹 메뉴판」 탭에서 각 연맹 소개와 이벤트 시간표(UTC)를 확인하세요.",
+        heroDiscordBtn: "#2107 공식 디스코드 참여하기",
+        heroAlliancesBtn: "NAP6 연맹 메뉴판 보기 →",
         kvkPanelTitle: "KvK WAR RECORD (왕국 전쟁 전적)",
         statPrepLabel: "KvK 준비 단계 (Prep Phase)",
         statPrepBadge: "무패 UNDEFEATED",
@@ -1363,7 +1559,8 @@
         tfStatusLabel: "이적 상태:",
         tfStatusVal: "OPEN (Regular & Special)",
         tfCapLabel: "이적 문의:",
-        tfCapVal: "현재 상한선 연맹장(R5) 문의",
+        tfCapVal: "연맹장(R5) 또는 공식 디스코드 문의",
+        tfDiscordLink: "discord.gg/JnYgWf5YD ↗",
         rulesKicker: "KINGDOM CHARTER",
         rulesTitle: "SERVER #2107 COMMON RULES (왕국 헌장)",
         rulesSub: "KvK 병력 보존과 쾌적한 서버 환경 유지를 위해 모든 연맹에 동일하게 적용되는 공통 규칙입니다.",
@@ -1383,7 +1580,7 @@
         rule4Title: "이민 및 영입 정책",
         rule4Item1: "개별 유저 및 소규모 그룹 단위의 이민을 환영하며 기존 NAP6 연맹에 합류할 수 있습니다.",
         rule4Item2: "일반 초대권 및 특별 초대권은 왕국 수뇌부 조율을 통해 투명하게 배정됩니다.",
-        rule4Item3: "상단 「NAP6 연맹 메뉴판」에서 희망 연맹을 선택해 연맹장 좌표를 복사하고 귓속말로 문의하세요.",
+        rule4Item3: "상단 「NAP6 연맹 메뉴판」에서 희망 연맹을 선택해 연맹장 좌표를 복사하고 귓속말로 문의하거나 공식 디스코드를 통해 연락해 주세요.",
         rule4Item4: "KvK 승리를 위해 평소에 가속과 자원을 꾸준히 모으는 성실한 유저를 특히 환영합니다.",
         facTitle: "🏛️ NAP6 성소(Sanctuary) 및 요새(Fortress) 배분 현황",
         facBadge: "평화 합의 배분",
@@ -1400,6 +1597,7 @@
         contactBoxTitle: "연맹장 및 서버 좌표",
         leaderLabel: "연맹장 (R5):",
         copyBtn: "인게임 좌표 복사하기",
+        cardDiscordBtn: "#2107 공식 디스코드 참여",
         copiedToast: "좌표가 복사되었습니다: ",
         evBt1: "곰 사냥 1팀 (BT1)",
         evBt2: "곰 사냥 2팀 (BT2)",
@@ -1410,6 +1608,8 @@
         localPrefix: "내 현지 시간: ",
         utcNote: "* 성검 쟁탈전과 삼대연맹전은 일반적으로 L1/L2 시간을 따르며 연맹 투표로 조정될 수 있습니다.",
         currentUtcLabel: "현재 UTC 시간:",
+        commFooterTitle: "2107 서버 공식 소통 채널",
+        commFooterDiscordBtn: "#2107 공식 디스코드 채널 (discord.gg/JnYgWf5YD)",
         footerText: "킹샷(Kingshot) #2107 서버 • NAP6 통합 안내 포털"
       }
     };
@@ -1536,6 +1736,12 @@
               <div>
                 <div class="coord-display">${coordDisplay}</div>
                 <button class="copy-btn" onclick="copyCoord('${copyRaw}')">${t.copyBtn}</button>
+                <a href="https://discord.gg/JnYgWf5YD" target="_blank" rel="noopener noreferrer" class="card-discord-btn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                  </svg>
+                  <span>${t.cardDiscordBtn}</span>
+                </a>
               </div>
             </div>
           </div>
