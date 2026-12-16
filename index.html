@@ -1323,14 +1323,15 @@
         reqKo: "KvK 및 이벤트 적극 참여자",
         tagsEn: ["#NAP6", "#ZeroCivilWar", "#KvKUnity"],
         tagsKo: ["#NAP6정회원", "#내전없음", "#KvK단합"],
-        leader: "GENGAR〆",
+        leader: "Narcissasky",
         kingdom: "2107",
-        x: "766",
-        y: "494",
-        bt1: "17:00 UTC",
-        bt2: "13:00 UTC",
+        x: "758",
+        y: "498",
+        bt1: "20:00 UTC",
+        bt2: "14:00 UTC",
         bt3: "-",
         vikings: "15:00 UTC",
+        caesar: "15:00 UTC",
         l1: "14:00 UTC",
         l2: "19:00 UTC"
       },
@@ -1531,6 +1532,7 @@
         evBt2: "Bear Trap 2 (BT2)",
         evBt3: "Bear Trap 3 (BT3)",
         evVikings: "Vikings",
+        evCaesar: "Caesar Boss",
         evL1: "Swordland / Tri-Alliance (Legion 1)",
         evL2: "Swordland / Tri-Alliance (Legion 2)",
         localPrefix: "Your Local: ",
@@ -1603,6 +1605,7 @@
         evBt2: "곰 사냥 2팀 (BT2)",
         evBt3: "곰 사냥 3팀 (BT3)",
         evVikings: "바이킹 약탈",
+        evCaesar: "시저 보스 (Caesar Boss)",
         evL1: "성검 / 삼대연맹전 (Legion 1)",
         evL2: "성검 / 삼대연맹전 (Legion 2)",
         localPrefix: "내 현지 시간: ",
@@ -1684,6 +1687,7 @@
       const bt2Val = currentLang === "ko" && a.bt2Ko ? a.bt2Ko : a.bt2;
       const bt3Val = currentLang === "ko" && a.bt3Ko ? a.bt3Ko : a.bt3;
       const vikingsVal = currentLang === "ko" && a.vikingsKo ? a.vikingsKo : a.vikings;
+      const caesarVal = currentLang === "ko" && a.caesarKo ? a.caesarKo : a.caesar;
       const l1Val = currentLang === "ko" && a.l1Ko ? a.l1Ko : a.l1;
       const l2Val = currentLang === "ko" && a.l2Ko ? a.l2Ko : a.l2;
 
@@ -1694,6 +1698,10 @@
 
       const bt3Row = bt3Val !== "-"
         ? `<li><span class="sched-k">${t.evBt3}</span><span class="sched-v">${formatUtcWithLocal(bt3Val)}</span></li>`
+        : "";
+
+      const caesarRow = caesarVal && caesarVal !== "-"
+        ? `<li><span class="sched-k">${t.evCaesar}</span><span class="sched-v">${formatUtcWithLocal(caesarVal)}</span></li>`
         : "";
 
       container.innerHTML = `
@@ -1721,6 +1729,7 @@
                 <li><span class="sched-k">${t.evBt2}</span><span class="sched-v">${formatUtcWithLocal(bt2Val)}</span></li>
                 ${bt3Row}
                 <li><span class="sched-k">${t.evVikings}</span><span class="sched-v">${formatUtcWithLocal(vikingsVal)}</span></li>
+                ${caesarRow}
                 <li><span class="sched-k">${t.evL1}</span><span class="sched-v">${formatUtcWithLocal(l1Val)}</span></li>
                 <li><span class="sched-k">${t.evL2}</span><span class="sched-v">${formatUtcWithLocal(l2Val)}</span></li>
               </ul>
